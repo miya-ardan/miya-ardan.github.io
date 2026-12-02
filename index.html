@@ -12,8 +12,8 @@
 <meta property="og:title" content="Undangan Pernikahan Miya &amp; Ardan">
 <meta property="og:description" content="Kepada Yth. Bapak/Ibu/Saudara/i. Tanpa mengurangi rasa hormat kami mengundang Anda untuk menghadiri Undangan Pernikahan Miya &amp; Ardan.">
 <meta property="og:url" content="https://miya-ardan.github.io">
-<meta property="og:site_name" content="Uleman Digital Website">
-<meta property="article:section" content="Uleman">
+<meta property="og:site_name" content="Undangan Digital Website">
+<meta property="article:section" content="Undangan">
 <meta property="og:image" content="">
 <meta property="og:image:secure_url" content="">
 <meta property="og:image:width" content="1080">
@@ -840,7 +840,7 @@
     width:100%;
     height:125px;
     left:0;
-    top:40px;
+    top:50px;
     background:url('assets/img/banner.png') center/100% 100% no-repeat;
     opacity:1;
     pointer-events:none;
@@ -1090,19 +1090,19 @@
   <!-- LOADING -->
   <div id="loading" role="status" aria-live="polite">
     <img class="load-gif" src="assets/img/loading.gif" alt="loading" aria-hidden="true" width="96" height="96">
-    <p>Menyiapkan uleman…</p>
+    <p>Menyiapkan Undangan…</p>
   </div>
 
   <!-- WELCOME COVER -->
   <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="cv-names">
-    <img class="asset-deco" style="width: 100px;left: 100px;bottom: 5rem;opacity: 1;transform: rotate(267deg);" src="assets/img/floral-left1.png" alt="" aria-hidden="true">
-    <img class="asset-deco" style="width: 100px;right: 30px;top: 1rem;opacity: 1;transform: rotate(348deg);" src="assets/img/floral-right1.png" alt="" aria-hidden="true">
-    <span class="eyebrow" id="cv-eyebrow" aria-hidden="true">Uleman Palakrama</span>
+    <img class="asset-deco" style="width: 100px;left: 30px;bottom: 1rem;opacity: 1;transform: rotate(1deg);" src="assets/img/floral-left1.png" alt="" aria-hidden="true">
+    <img class="asset-deco" style="width: 100px;right: 30px;top: 1rem;opacity: 1;transform: rotate(1deg);" src="assets/img/floral-right1.png" alt="" aria-hidden="true">
+    <span class="eyebrow" id="cv-eyebrow" aria-hidden="true">Undangan Pernikahan</span>
     <div class="cover-frame"><img id="cv-photo" src="" alt=""></div>
     <h1 class="names serif" id="cv-names">— &amp; —</h1>
     <p class="to-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-    <p class="to-name serif" id="cv-guest">Tamu Uleman</p>
-    <button class="btn solid" id="open-btn" type="button" style="margin-top:2rem;">Buka Uleman</button>
+    <p class="to-name serif" id="cv-guest">Tamu Undangan</p>
+    <button class="btn solid" id="open-btn" type="button" style="margin-top:2rem;">Buka Undangan</button>
   </div>
 
   <main id="content" style="visibility:hidden;">
@@ -1111,7 +1111,7 @@
     <section id="home" aria-labelledby="hero-names">
       <img class="bgimg" id="home-bg" src="" alt="" aria-hidden="true">
       <div class="content">
-        <span class="eyebrow" id="hero-eyebrow" aria-hidden="true">Uleman Palakrama</span>
+        <span class="eyebrow" id="hero-eyebrow" aria-hidden="true">Undangan Pernikahan</span>
         <h1 class="names serif" id="hero-names" tabindex="-1">— &amp; —</h1>
         <p class="date" id="hero-date">—</p>
         <div class="scroll-cue" aria-hidden="true">
@@ -1602,7 +1602,7 @@ let TEMA = FALLBACK_TEMA;
    ====================================================================== */
 const $ = (id) => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
-const guestName = decodeURIComponent(qs.get('to') || 'Tamu Uleman').replace(/\+/g, ' ');
+const guestName = decodeURIComponent(qs.get('to') || 'Tamu Undangan').replace(/\+/g, ' ');
 const guestId = (qs.get('k') || qs.get('id') || '').trim();
 
 /** Helper: parsing tanggal dengan konsistensi WIB */
@@ -1666,7 +1666,7 @@ const UI_MODAL_ICONS = {
   confirm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
 };
 
-const META_TAGS = [["title", "title", "", "Judul halaman (tab browser)", "Uleman Palakrama - $namawanita & $namapria", ""], ["description", "name", "description", "Deskripsi (SEO)", "Kepada Yth. $namatamu. Tanpa mengurangi rasa hormat kami mengundang Anda untuk menghadiri Uleman Palakrama $namawanita & $namapria.", ""], ["robots", "name", "robots", "Robots (indeks mesin pencari)", "follow, noindex", ""], ["og_locale", "property", "og:locale", "og:locale", "id_ID", ""], ["og_type", "property", "og:type", "og:type", "article", ""], ["og_title", "property", "og:title", "og:title (judul saat dibagikan)", "Uleman Palakrama $namawanita & $namapria", ""], ["og_description", "property", "og:description", "og:description (deskripsi saat dibagikan)", "Kepada Yth. $namatamu. Tanpa mengurangi rasa hormat kami mengundang Anda untuk menghadiri Uleman Palakrama $namawanita & $namapria.", ""], ["og_url", "property", "og:url", "og:url (otomatis = link undangan tamu + kode/nama)", "", "url"], ["og_site_name", "property", "og:site_name", "og:site_name", "Uleman Digital Website", ""], ["article_section", "property", "article:section", "article:section", "Uleman", ""], ["og_image", "property", "og:image", "og:image (otomatis = URL Foto Cover)", "", "cover"], ["og_image_secure_url", "property", "og:image:secure_url", "og:image:secure_url (otomatis = URL Foto Cover)", "", "cover"], ["og_image_width", "property", "og:image:width", "og:image:width", "1080", ""], ["og_image_height", "property", "og:image:height", "og:image:height", "1620", ""], ["og_image_alt", "property", "og:image:alt", "og:image:alt", "Uleman Palakrama $namawanita & $namapria", ""], ["og_image_type", "property", "og:image:type", "og:image:type", "image/webp", ""], ["twitter_card", "name", "twitter:card", "twitter:card", "summary_large_image", ""], ["twitter_title", "name", "twitter:title", "twitter:title", "Uleman Palakrama $namawanita & $namapria", ""], ["twitter_description", "name", "twitter:description", "twitter:description", "Kepada Yth. $namatamu. Tanpa mengurangi rasa hormat kami mengundang Anda untuk menghadiri Uleman Palakrama $namawanita & $namapria.", ""], ["twitter_image", "name", "twitter:image", "twitter:image (otomatis = URL Foto Cover)", "", "cover"], ["twitter_label1", "name", "twitter:label1", "twitter:label1", "Written by", ""], ["twitter_data1", "name", "twitter:data1", "twitter:data1", "admin", ""], ["twitter_label2", "name", "twitter:label2", "twitter:label2", "Time to read", ""], ["twitter_data2", "name", "twitter:data2", "twitter:data2", "2 minutes", ""]];
+const META_TAGS = [["title", "title", "", "Judul halaman (tab browser)", "Undangan Pernikahan - $namawanita & $namapria", ""], ["description", "name", "description", "Deskripsi (SEO)", "Kepada Yth. $namatamu. Tanpa mengurangi rasa hormat kami mengundang Anda untuk menghadiri Undangan Pernikahan $namawanita & $namapria.", ""], ["robots", "name", "robots", "Robots (indeks mesin pencari)", "follow, noindex", ""], ["og_locale", "property", "og:locale", "og:locale", "id_ID", ""], ["og_type", "property", "og:type", "og:type", "article", ""], ["og_title", "property", "og:title", "og:title (judul saat dibagikan)", "Undangan Pernikahan $namawanita & $namapria", ""], ["og_description", "property", "og:description", "og:description (deskripsi saat dibagikan)", "Kepada Yth. $namatamu. Tanpa mengurangi rasa hormat kami mengundang Anda untuk menghadiri Undangan Pernikahan $namawanita & $namapria.", ""], ["og_url", "property", "og:url", "og:url (otomatis = link undangan tamu + kode/nama)", "", "url"], ["og_site_name", "property", "og:site_name", "og:site_name", "Undangan Digital Website", ""], ["article_section", "property", "article:section", "article:section", "Undangan", ""], ["og_image", "property", "og:image", "og:image (otomatis = URL Foto Cover)", "", "cover"], ["og_image_secure_url", "property", "og:image:secure_url", "og:image:secure_url (otomatis = URL Foto Cover)", "", "cover"], ["og_image_width", "property", "og:image:width", "og:image:width", "1080", ""], ["og_image_height", "property", "og:image:height", "og:image:height", "1620", ""], ["og_image_alt", "property", "og:image:alt", "og:image:alt", "Undangan Pernikahan $namawanita & $namapria", ""], ["og_image_type", "property", "og:image:type", "og:image:type", "image/webp", ""], ["twitter_card", "name", "twitter:card", "twitter:card", "summary_large_image", ""], ["twitter_title", "name", "twitter:title", "twitter:title", "Undangan Pernikahan $namawanita & $namapria", ""], ["twitter_description", "name", "twitter:description", "twitter:description", "Kepada Yth. $namatamu. Tanpa mengurangi rasa hormat kami mengundang Anda untuk menghadiri Undangan Pernikahan $namawanita & $namapria.", ""], ["twitter_image", "name", "twitter:image", "twitter:image (otomatis = URL Foto Cover)", "", "cover"], ["twitter_label1", "name", "twitter:label1", "twitter:label1", "Written by", ""], ["twitter_data1", "name", "twitter:data1", "twitter:data1", "admin", ""], ["twitter_label2", "name", "twitter:label2", "twitter:label2", "Time to read", ""], ["twitter_data2", "name", "twitter:data2", "twitter:data2", "2 minutes", ""]];
 const META_DEFAULT_GUEST = 'Bapak/Ibu/Saudara/i';
 /* Variabel metadata: $namatamu, $namapria/$namawanita (panggilan), $nama_pria/$nama_wanita (lengkap), $tanggal, $lokasi */
 function metaResolveVars(text, cfg, tamu){
@@ -1692,7 +1692,7 @@ function metaResolve(t, cfg, ctx){
 }
 
 function applyMeta(cfg){
-  const tamu = (typeof guestName !== 'undefined' && guestName && guestName !== 'Tamu Uleman') ? guestName : META_DEFAULT_GUEST;
+  const tamu = (typeof guestName !== 'undefined' && guestName && guestName !== 'Tamu Undangan') ? guestName : META_DEFAULT_GUEST;
   const ctx = { tamu, url: location.href, base: location.href };
   META_TAGS.forEach(t => {
     const r = metaResolve(t, cfg, ctx);
@@ -1853,7 +1853,7 @@ function setupProofForm(cfg){
   $('p-label-wanita').textContent = cfg.nama_panggilan_wanita || 'Wanita';
   bindProofPhoto($('p-foto-pria'), cfg.foto_pria_url);
   bindProofPhoto($('p-foto-wanita'), cfg.foto_wanita_url);
-  if(!$('p-nama').value && guestName && guestName !== 'Tamu Uleman') $('p-nama').value = guestName;
+  if(!$('p-nama').value && guestName && guestName !== 'Tamu Undangan') $('p-nama').value = guestName;
   $('p-id').value = guestId;
 }
 function loadImageForCompress(file){
@@ -2149,7 +2149,7 @@ function renderConfig(cfg){
   buildAcaraOptions();
   setupMusic(cfg.musik_url);
 
-  if(guestName && guestName !== 'Tamu Uleman'){
+  if(guestName && guestName !== 'Tamu Undangan'){
     $('f-nama').value = guestName;
   }
 
@@ -2933,7 +2933,7 @@ function syncThemeButton(theme){
     : '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.4 5.4 0 0 1 12 3z"/>';
 }
 
-/* Buka Uleman */
+/* Buka Undangan */
 $('open-btn').addEventListener('click', () => {
   const welcome = $('welcome'), gate = $('gate');
 
