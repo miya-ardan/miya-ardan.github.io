@@ -852,6 +852,7 @@
         .vg-video-ph .vg-play{ width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.22); display:flex; align-items:center; justify-content:center; font-size:0.7rem; }
         .vg-video-ph .vg-badge{ position:absolute; left:6px; top:6px; font-size:0.5rem; background:rgba(0,0,0,.5); padding:0.15rem 0.4rem; border-radius:999px; letter-spacing:.04em; text-transform:uppercase; }
         .vg-video-ph .vg-off-note{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:0.58rem; color:rgba(255,255,255,.6); text-align:center; padding:0 0.6rem; }
+        .vg-bar{ text-align:center; font-size:0.55rem; background:#7D5A0F; color:#fff; border-radius:999px; padding:0.25rem 0.6rem; margin:0 auto 0.6rem; width:max-content; }
         .vg-gallery{ display:grid; grid-template-columns:repeat(2,1fr); gap:0.3rem; }
         .vg-gallery .vg-ph{ background:linear-gradient(135deg,#e6dcc6,#cdbd98); border-radius:8px; aspect-ratio:1; }
         .vg-gallery.style-grid .vg-ph:first-child{ grid-row:span 2; }
@@ -1488,6 +1489,10 @@
 
                             <label class="section-toggle-item" style="margin-top:0.9rem;"><input type="checkbox" id="vgMomenAutoplay"><span>▶️ Putar otomatis saat tamu sampai di section ini</span></label>
                             <label class="section-toggle-item"><input type="checkbox" id="vgMomenUlang"><span>🔁 Ulangi terus (loop) — jika mati, video berhenti setelah 1 kali putar</span></label>
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0.9rem 0 0.4rem;">Tampilan video (khusus YouTube, TikTok &amp; Instagram)</p>
+                            <label class="section-toggle-item"><input type="checkbox" id="vgMomenSembunyiInfo"><span>🙈 Sembunyikan judul, nama channel, logo channel &amp; tombol Share</span></label>
+                            <label class="section-toggle-item"><input type="checkbox" id="vgMomenSembunyiKontrol"><span>🧼 Sembunyikan kontrol bawaan &amp; tombol "Tonton di YouTube" (hanya video yang tampil)</span></label>
+                            <label class="section-toggle-item"><input type="checkbox" id="vgMomenTombol"><span>🔘 Tampilkan tombol Putar/Jeda di bawah video</span></label>
 
                             <p style="font-size:0.78rem;color:var(--muted);margin:0.9rem 0 0.4rem;">Saat tamu scroll meninggalkan section ini</p>
                             <div class="option-buttons" id="vgMomenKeluar">
@@ -1496,7 +1501,7 @@
                                 <button class="btn-sm" data-val="tetap_putar" type="button">🎵 Tetap diputar di latar</button>
                             </div>
                             <p style="font-size:0.74rem;color:var(--muted);margin-top:0.5rem;">
-                                Musik latar otomatis mengecil saat tamu berada di section ini (jika autoplay aktif) dan kembali normal saat tamu meninggalkannya. Khusus TikTok &amp; Instagram: kontrol putar/jeda/ulang mengikuti pemutar bawaan platform tersebut, di luar kendali pengaturan ini.
+                                Musik latar otomatis mengecil selama video benar-benar diputar dengan suara, dan kembali normal saat video dijeda, selesai, atau tamu meninggalkan section (kecuali pilihan "Tetap diputar di latar" — musik tetap kecil selama video masih berbunyi). Menyembunyikan info/kontrol dilakukan dengan memotong tampilan pemutar, jadi YouTube &amp; Instagram bisa menampilkan sedikit elemen platform saat video dijeda. Instagram tidak punya kontrol otomatis: tamu menekan putar di video, lalu tombol di bawah video untuk mengecilkan musik.
                             </p>
                         </div>
                     </div>
@@ -1523,6 +1528,10 @@
 
                             <label class="section-toggle-item" style="margin-top:0.9rem;"><input type="checkbox" id="vgCeritaAutoplay"><span>▶️ Putar otomatis saat tamu sampai di section ini</span></label>
                             <label class="section-toggle-item"><input type="checkbox" id="vgCeritaUlang"><span>🔁 Ulangi terus (loop) — jika mati, video berhenti setelah 1 kali putar</span></label>
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0.9rem 0 0.4rem;">Tampilan video (khusus YouTube, TikTok &amp; Instagram)</p>
+                            <label class="section-toggle-item"><input type="checkbox" id="vgCeritaSembunyiInfo"><span>🙈 Sembunyikan judul, nama channel, logo channel &amp; tombol Share</span></label>
+                            <label class="section-toggle-item"><input type="checkbox" id="vgCeritaSembunyiKontrol"><span>🧼 Sembunyikan kontrol bawaan &amp; tombol "Tonton di YouTube" (hanya video yang tampil)</span></label>
+                            <label class="section-toggle-item"><input type="checkbox" id="vgCeritaTombol"><span>🔘 Tampilkan tombol Putar/Jeda di bawah video</span></label>
 
                             <p style="font-size:0.78rem;color:var(--muted);margin:0.9rem 0 0.4rem;">Saat tamu scroll meninggalkan section ini</p>
                             <div class="option-buttons" id="vgCeritaKeluar">
@@ -2126,8 +2135,10 @@
             // REVISI: Video embed Momen Kami & Cerita Kami
             video_momen_aktif: 'off', video_momen_posisi: 'atas', video_momen_rasio: 'otomatis',
             video_momen_autoplay: 'on', video_momen_ulang: 'on', video_momen_keluar: 'jeda_lanjut',
+            video_momen_sembunyi_info: 'on', video_momen_sembunyi_kontrol: 'on', video_momen_tombol: 'on',
             video_cerita_aktif: 'off', video_cerita_posisi: 'atas', video_cerita_rasio: 'otomatis',
             video_cerita_autoplay: 'on', video_cerita_ulang: 'on', video_cerita_keluar: 'jeda_lanjut',
+            video_cerita_sembunyi_info: 'on', video_cerita_sembunyi_kontrol: 'on', video_cerita_tombol: 'on',
             // REVISI: Gaya layout galeri foto Momen Kami
             galeri_gaya: 'grid', galeri_kolom: '2', galeri_slide_otomatis: 'off', galeri_slide_interval: '5'
         };
@@ -2472,6 +2483,8 @@
         const VG_TOGGLES = [
             ['vgMomenAktif', 'video_momen_aktif'], ['vgMomenAutoplay', 'video_momen_autoplay'], ['vgMomenUlang', 'video_momen_ulang'],
             ['vgCeritaAktif', 'video_cerita_aktif'], ['vgCeritaAutoplay', 'video_cerita_autoplay'], ['vgCeritaUlang', 'video_cerita_ulang'],
+            ['vgMomenSembunyiInfo', 'video_momen_sembunyi_info'], ['vgMomenSembunyiKontrol', 'video_momen_sembunyi_kontrol'], ['vgMomenTombol', 'video_momen_tombol'],
+            ['vgCeritaSembunyiInfo', 'video_cerita_sembunyi_info'], ['vgCeritaSembunyiKontrol', 'video_cerita_sembunyi_kontrol'], ['vgCeritaTombol', 'video_cerita_tombol'],
             ['vgSlideOtomatis', 'galeri_slide_otomatis']
         ];
 
@@ -2508,14 +2521,14 @@
             const ceritaOn = temaState.video_cerita_aktif !== 'off' && !!configData.video_cerita_url;
             const gaya = temaState.galeri_gaya || 'grid';
 
-            const videoBlock = (on, url, rasio, autoplay) => {
+            const videoBlock = (on, url, rasio, autoplay, bersih, tombol) => {
                 if (!on) return '';
                 const r = vgDetectRasio(url, rasio);
                 const platform = /tiktok\.com/i.test(url || '') ? 'TikTok' : /instagram\.com/i.test(url || '') ? 'Instagram' : /youtu\.?be/i.test(url || '') ? 'YouTube' : /vimeo\.com/i.test(url || '') ? 'Vimeo' : /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url || '') ? 'File Video' : (url ? 'Video' : '');
                 return `<div class="vg-video-ph ratio-${r}">
                     ${platform ? `<span class="vg-badge">${platform}</span>` : ''}
                     ${url ? `<span class="vg-play">${autoplay ? '▶' : '❚❚'}</span>` : `<span class="vg-off-note">Isi link video di tab Data Mempelai</span>`}
-                </div>`;
+                </div>${tombol ? '<div class="vg-bar">▶ Putar Video</div>' : ''}`;
             };
 
             const galeriBlock = () => {
@@ -2527,8 +2540,8 @@
 
             const momenPosisi = temaState.video_momen_posisi || 'atas';
             const ceritaPosisi = temaState.video_cerita_posisi || 'atas';
-            const momenVideo = videoBlock(momenOn, configData.video_momen_url, temaState.video_momen_rasio, temaState.video_momen_autoplay !== 'off');
-            const ceritaVideo = videoBlock(ceritaOn, configData.video_cerita_url, temaState.video_cerita_rasio, temaState.video_cerita_autoplay !== 'off');
+            const momenVideo = videoBlock(momenOn, configData.video_momen_url, temaState.video_momen_rasio, temaState.video_momen_autoplay !== 'off', temaState.video_momen_sembunyi_info !== 'off', temaState.video_momen_tombol !== 'off');
+            const ceritaVideo = videoBlock(ceritaOn, configData.video_cerita_url, temaState.video_cerita_rasio, temaState.video_cerita_autoplay !== 'off', temaState.video_cerita_sembunyi_info !== 'off', temaState.video_cerita_tombol !== 'off');
 
             const storyItems = ['Awal Bertemu', 'Lamaran'].map((_, i) => `
                 <div class="vg-story-item"><div class="vg-num">${i + 1}</div><div class="vg-lines"><span></span><span></span><span></span></div></div>`).join('');
