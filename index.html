@@ -347,29 +347,37 @@
   .gal-slide-track .gal-item img{ width:100%; height:320px; object-fit:cover; border-radius:18px; }
   .gal-slide-nav{ display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:.8rem; }
   .gal-slide-prev, .gal-slide-next{
-    width:36px; height:36px; border-radius:50%; border:1px solid var(--garis,rgba(0,0,0,.15));
-    background:var(--surface,#fff); color:var(--aksen,#B8892B); font-size:1.3rem; line-height:1; cursor:pointer;
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--line);
+    background:var(--surface,#fff); color:var(--gold-ink); font-size:1.3rem; line-height:1; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
   }
   .gal-slide-dots{ display:flex; gap:.4rem; }
-  .gal-dot{ width:7px; height:7px; border-radius:50%; border:0; padding:0; background:var(--garis,rgba(0,0,0,.2)); cursor:pointer; }
-  .gal-dot.active{ background:var(--aksen,#B8892B); width:18px; border-radius:5px; transition:all .25s; }
+  .gal-dot{ width:7px; height:7px; border-radius:50%; border:0; padding:0; background:var(--line); cursor:pointer; }
+  .gal-dot.active{ background:var(--gold-ink); width:18px; border-radius:5px; transition:all .25s; }
 
   /* ============ VIDEO EMBED (Momen Kami & Cerita Kami) ============ */
+  .section-video-block{ margin:1.3rem 0; }
   .section-video{
-    position:relative; width:100%; margin:1.3rem 0; border-radius:18px; overflow:hidden; background:#000;
+    position:relative; width:100%; border-radius:18px; overflow:hidden; background:#000;
   }
   .section-video.ratio-lanskap{ aspect-ratio:16/9; }
   .section-video.ratio-potret{ aspect-ratio:9/16; max-width:380px; margin-left:auto; margin-right:auto; }
-  .section-video .sv-media{ position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; }
-  .section-video.embed-native{ background:none; border-radius:0; display:flex; justify-content:center; }
-  .section-video .sv-unmute{
-    position:absolute; right:12px; bottom:12px; z-index:2; width:40px; height:40px; border-radius:50%;
-    background:rgba(0,0,0,.55); color:#fff; border:0; display:none; align-items:center; justify-content:center;
-    cursor:pointer; backdrop-filter:blur(2px);
+  .section-video .sv-media, .section-video iframe, .section-video video{ position:absolute; left:0; top:0; width:100%; height:100%; border:0; object-fit:cover; }
+  /* Mode "video saja": iframe dibuat lebih tinggi lalu dipotong simetris agar bar judul/channel/share & watermark platform tidak terlihat */
+  .section-video.crop iframe{ top:-64px; height:calc(100% + 128px); }
+  .section-video.crop-ig iframe{ top:-58px; height:calc(100% + 124px); }
+  .section-video.nopointer iframe{ pointer-events:none; }
+  .sv-bar{ display:flex; align-items:center; justify-content:center; gap:.6rem; flex-wrap:wrap; margin-top:.8rem; }
+  .sv-play{
+    display:inline-flex; align-items:center; gap:.4rem; padding:.6rem 1.25rem; border-radius:999px; cursor:pointer;
+    border:2px solid var(--gold-ink); background:var(--gold-ink); color:var(--surface); font:inherit; font-size:.85rem; letter-spacing:.02em;
   }
-  .section-video .sv-unmute.show{ display:flex; }
-  .section-video .sv-unmute svg{ width:18px; height:18px; }
+  .sv-play:focus-visible, .sv-mute:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  .sv-mute{
+    width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1rem; line-height:1;
+    border:2px solid var(--gold-ink); background:transparent; color:var(--gold-ink);
+  }
+  .sv-hint{ width:100%; text-align:center; font-size:.74rem; opacity:.7; }
 
   /* ============ GIFT ============ */
   .gift-card{
@@ -1652,8 +1660,10 @@ const FALLBACK_TEMA = {
   anim_aktif: 'on', anim_gaya: 'naik', anim_kecepatan: 'normal', anim_daun: 'on', anim_smooth: 'on',
   video_momen_aktif: 'off', video_momen_posisi: 'atas', video_momen_rasio: 'otomatis',
   video_momen_autoplay: 'on', video_momen_ulang: 'on', video_momen_keluar: 'jeda_lanjut',
+  video_momen_sembunyi_info: 'on', video_momen_sembunyi_kontrol: 'on', video_momen_tombol: 'on',
   video_cerita_aktif: 'off', video_cerita_posisi: 'atas', video_cerita_rasio: 'otomatis',
   video_cerita_autoplay: 'on', video_cerita_ulang: 'on', video_cerita_keluar: 'jeda_lanjut',
+  video_cerita_sembunyi_info: 'on', video_cerita_sembunyi_kontrol: 'on', video_cerita_tombol: 'on',
   galeri_gaya: 'grid', galeri_kolom: '2', galeri_slide_otomatis: 'off', galeri_slide_interval: '5'
 };
 let TEMA = FALLBACK_TEMA;
@@ -1712,8 +1722,8 @@ function parseVideoSource(raw){
   if(m) return { type:'youtube', id:m[1], shorts:/\/shorts\//i.test(url) };
   m = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/i);
   if(m) return { type:'tiktok', id:m[1], raw:url };
-  m = url.match(/instagram\.com\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/i);
-  if(m) return { type:'instagram', id:m[1], raw:url };
+  m = url.match(/instagram\.com\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);
+  if(m) return { type:'instagram', id:m[2], kind:(m[1].toLowerCase() === 'reels' ? 'reel' : m[1].toLowerCase()), raw:url };
   m = url.match(/vimeo\.com\/(\d+)/i);
   if(m) return { type:'vimeo', id:m[1] };
   return { type:'generic', src:url };
@@ -1751,130 +1761,241 @@ function ensureInstagramEmbed(){
   document.body.appendChild(s);
 }
 
-/** Bangun elemen video section + controller play/pause/mute (sebatas sumber yang mendukung). */
-function buildSectionVideoEl(rawUrl, settings){
+/** Bangun blok video: media (dipotong bersih bila perlu) + bar tombol di bawahnya + controller. */
+function buildSectionVideoEl(rawUrl, s){
   const src = parseVideoSource(rawUrl);
   if(!src) return null;
+  const block = document.createElement('div');
+  block.className = 'section-video-block';
   const wrap = document.createElement('div');
   wrap.className = 'section-video';
-  let ratio = settings.rasio || 'otomatis';
-  let controller = { controllable:false, play(){}, pause(){}, restart(){}, mute(){}, unmute(){} };
+  block.appendChild(wrap);
+
+  const hideInfo = !!s.sembunyiInfo;                 // judul, nama channel, logo channel, share (bar atas)
+  const hideCtl  = !!s.sembunyiKontrol && !!s.tombol; // kontrol bawaan, "Tonton di YouTube" (bar bawah)
+  const clean = hideInfo || hideCtl;
+  let ratio = s.rasio || 'otomatis';
+  const ctl = { type: src.type, controllable:false, playing:false, muted:true, onState:null,
+                play(){}, pause(){}, restart(){}, mute(){}, unmute(){}, stopEmbed(){}, ui(){} };
+  const emit = () => { try{ ctl.ui(); }catch(e){} if(ctl.onState) ctl.onState(ctl.playing, ctl.muted); };
+  ctl.emit = emit;
+  const setRatio = (r) => { wrap.classList.remove('ratio-lanskap','ratio-potret'); wrap.classList.add('ratio-' + r); };
+  const mkIframe = (url, extra) => {
+    const f = document.createElement('iframe');
+    f.className = 'sv-media'; f.src = url; f.title = 'Video';
+    f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
+    f.setAttribute('allowfullscreen', ''); f.setAttribute('loading', 'lazy');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    if(extra) extra(f);
+    wrap.appendChild(f);
+    return f;
+  };
+  /* kontrol "manual" untuk sumber yang tidak punya API (Instagram/iframe lain) */
+  const manualControl = (f) => {
+    ctl.controllable = false;
+    ctl.setManual = (on) => { ctl.playing = !!on; ctl.muted = false; emit(); };
+    ctl.stopEmbed = () => {
+      if(ctl.playing || document.activeElement === f){ try{ f.src = f.src; }catch(e){} }
+      ctl.playing = false; emit();
+    };
+    window.addEventListener('blur', () => {              // tamu mengetuk video di dalam iframe
+      setTimeout(() => { if(document.activeElement === f && !ctl.playing){ ctl.playing = true; ctl.muted = false; emit(); } }, 0);
+    });
+  };
+  /* antrean perintah sampai player siap */
+  const queue = (isReady, fn) => { const q = []; return { run(a){ isReady() ? fn(a) : q.push(a); }, flush(){ q.splice(0).forEach(fn); } }; };
 
   if(src.type === 'file'){
-    wrap.classList.add('ratio-' + (ratio === 'otomatis' ? 'lanskap' : ratio));
+    setRatio(ratio === 'otomatis' ? 'lanskap' : ratio);
     const vid = document.createElement('video');
     vid.className = 'sv-media';
     vid.src = src.src; vid.playsInline = true; vid.preload = 'metadata';
-    vid.loop = !!settings.ulang; vid.muted = true; vid.controls = false;
-    vid.setAttribute('aria-label', 'Video Momen/Cerita');
+    vid.loop = !!s.ulang; vid.muted = true; vid.controls = !s.tombol;
     vid.addEventListener('loadedmetadata', () => {
-      if(ratio === 'otomatis' && vid.videoWidth && vid.videoHeight){
-        wrap.classList.remove('ratio-lanskap', 'ratio-potret');
-        wrap.classList.add(vid.videoHeight > vid.videoWidth ? 'ratio-potret' : 'ratio-lanskap');
-      }
+      if(ratio === 'otomatis' && vid.videoWidth && vid.videoHeight) setRatio(vid.videoHeight > vid.videoWidth ? 'potret' : 'lanskap');
     });
+    vid.addEventListener('play',  () => { ctl.playing = true;  ctl.muted = vid.muted || vid.volume === 0; emit(); });
+    vid.addEventListener('pause', () => { ctl.playing = false; emit(); });
+    vid.addEventListener('ended', () => { ctl.playing = false; emit(); });
+    vid.addEventListener('volumechange', () => { ctl.muted = vid.muted || vid.volume === 0; emit(); });
     wrap.appendChild(vid);
-    const unmuteBtn = document.createElement('button');
-    unmuteBtn.type = 'button'; unmuteBtn.className = 'sv-unmute';
-    unmuteBtn.setAttribute('aria-label', 'Nyalakan suara video');
-    unmuteBtn.innerHTML = ICONS.speakerOff;
-    unmuteBtn.addEventListener('click', (e) => { e.stopPropagation(); vid.muted = false; vid.play().catch(() => {}); unmuteBtn.classList.remove('show'); });
-    wrap.appendChild(unmuteBtn);
-    controller = {
-      controllable: true,
-      play(){ vid.muted = false; vid.play().then(() => unmuteBtn.classList.remove('show')).catch(() => { vid.muted = true; vid.play().catch(() => {}); unmuteBtn.classList.add('show'); }); },
-      pause(){ vid.pause(); },
-      restart(){ try{ vid.currentTime = 0; }catch(e){} },
-      mute(){ vid.muted = true; },
-      unmute(){ vid.muted = false; }
+    ctl.controllable = true;
+    ctl.play = (sound) => {
+      vid.muted = !sound;
+      const p = vid.play();
+      if(p && p.catch) p.catch(() => { if(sound){ vid.muted = true; vid.play().catch(() => {}); } });
     };
+    ctl.pause = () => vid.pause();
+    ctl.restart = () => { try{ vid.currentTime = 0; }catch(e){} };
+    ctl.mute = () => { vid.muted = true; };
+    ctl.unmute = () => { vid.muted = false; vid.volume = 1; };
   } else if(src.type === 'youtube'){
-    ratio = ratio === 'otomatis' ? (src.shorts ? 'potret' : 'lanskap') : ratio;
-    wrap.classList.add('ratio-' + ratio);
+    setRatio(ratio === 'otomatis' ? (src.shorts ? 'potret' : 'lanskap') : ratio);
     const mount = document.createElement('div');
-    mount.className = 'sv-media';
     wrap.appendChild(mount);
-    const unmuteBtn = document.createElement('button');
-    unmuteBtn.type = 'button'; unmuteBtn.className = 'sv-unmute';
-    unmuteBtn.setAttribute('aria-label', 'Nyalakan suara video');
-    unmuteBtn.innerHTML = ICONS.speakerOff;
-    wrap.appendChild(unmuteBtn);
     let player = null, ready = false;
+    const q = queue(() => ready, (fn) => fn());
+    ctl.controllable = true;
+    const vars = { autoplay:0, mute:1, loop: s.ulang ? 1 : 0, controls: hideCtl ? 0 : 1, rel:0, playsinline:1,
+                   modestbranding:1, iv_load_policy:3, fs: hideCtl ? 0 : 1, disablekb: hideCtl ? 1 : 0, cc_load_policy:0 };
+    if(s.ulang) vars.playlist = src.id;
+    if(/^https?:$/.test(location.protocol)) vars.origin = location.origin;
     ensureYouTubeAPI().then((YT) => {
-      player = new YT.Player(mount, {
-        videoId: src.id,
-        playerVars: { autoplay: 0, mute: 1, loop: settings.ulang ? 1 : 0, playlist: settings.ulang ? src.id : undefined, controls: 1, rel: 0, playsinline: 1 },
-        events: { onReady(){ ready = true; } }
-      });
+      player = new YT.Player(mount, { videoId: src.id, playerVars: vars, events: {
+        onReady(){ ready = true; q.flush(); },
+        onStateChange(e){
+          ctl.playing = (e.data === 1);
+          try{ ctl.muted = player.isMuted(); }catch(_){}
+          if(e.data === 1 || e.data === 2 || e.data === 0) emit();
+        }
+      }});
     });
-    unmuteBtn.addEventListener('click', (e) => { e.stopPropagation(); if(player && ready){ player.unMute(); player.setVolume(100); } unmuteBtn.classList.remove('show'); });
-    controller = {
-      controllable: true,
-      play(){ if(!player || !ready) return; try{ player.mute(); player.playVideo(); unmuteBtn.classList.add('show'); }catch(e){} },
-      pause(){ if(player && ready){ try{ player.pauseVideo(); }catch(e){} } },
-      restart(){ if(player && ready){ try{ player.seekTo(0, true); }catch(e){} } },
-      mute(){ if(player && ready){ try{ player.mute(); }catch(e){} } },
-      unmute(){ if(player && ready){ try{ player.unMute(); unmuteBtn.classList.remove('show'); }catch(e){} } }
-    };
+    ctl.play = (sound) => q.run(() => { try{ if(sound){ player.unMute(); player.setVolume(100); } else player.mute(); player.playVideo(); ctl.muted = !sound; }catch(e){} });
+    ctl.pause = () => q.run(() => { try{ player.pauseVideo(); }catch(e){} });
+    ctl.restart = () => q.run(() => { try{ player.seekTo(0, true); }catch(e){} });
+    ctl.mute = () => q.run(() => { try{ player.mute(); ctl.muted = true; emit(); }catch(e){} });
+    ctl.unmute = () => q.run(() => { try{ player.unMute(); player.setVolume(100); ctl.muted = false; emit(); }catch(e){} });
   } else if(src.type === 'tiktok'){
-    wrap.classList.add('embed-native');
-    wrap.innerHTML = `<blockquote class="tiktok-embed" cite="${escapeHtml(src.raw)}" data-video-id="${escapeHtml(src.id)}" style="max-width:380px;min-width:260px;margin:0 auto;"><section></section></blockquote>`;
-    ensureTikTokEmbed();
+    setRatio(ratio === 'otomatis' ? 'potret' : ratio);
+    const on = (v) => v ? 1 : 0;
+    const qs = `controls=${on(!hideCtl)}&progress_bar=${on(!hideCtl)}&play_button=${on(!hideCtl)}&volume_control=${on(!hideCtl)}&fullscreen_button=${on(!hideCtl)}` +
+               `&timestamp=${on(!hideInfo)}&music_info=${on(!hideInfo)}&description=${on(!hideInfo)}&rel=0&native_context_menu=0&closed_captions=0&autoplay=0&loop=${on(s.ulang)}`;
+    const f = mkIframe(`https://www.tiktok.com/player/v1/${encodeURIComponent(src.id)}?${qs}`);
+    let ready = false;
+    const post = (type, value) => { try{ f.contentWindow.postMessage({ 'x-tiktok-player': true, type, value }, '*'); }catch(e){} };
+    const q = queue(() => ready, (fn) => fn());
+    window.addEventListener('message', (e) => {
+      if(e.source !== f.contentWindow) return;
+      let d = e.data;
+      if(typeof d === 'string'){ try{ d = JSON.parse(d); }catch(_){ return; } }
+      if(!d || !d['x-tiktok-player']) return;
+      if(d.type === 'onPlayerReady'){ ready = true; q.flush(); }
+      else if(d.type === 'onStateChange'){ ctl.playing = (d.value === 1); emit(); }
+      else if(d.type === 'onMute'){ ctl.muted = !!d.value; emit(); }
+    });
+    ctl.controllable = true;
+    ctl.play = (sound) => q.run(() => { post(sound ? 'unMute' : 'mute'); post('play'); ctl.muted = !sound; });
+    ctl.pause = () => q.run(() => post('pause'));
+    ctl.restart = () => q.run(() => post('seekTo', 0));
+    ctl.mute = () => q.run(() => { post('mute'); ctl.muted = true; emit(); });
+    ctl.unmute = () => q.run(() => { post('unMute'); ctl.muted = false; emit(); });
   } else if(src.type === 'instagram'){
-    wrap.classList.add('embed-native');
-    wrap.innerHTML = `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${escapeHtml(src.raw)}" style="margin:0 auto;max-width:380px;width:100%;"></blockquote>`;
-    ensureInstagramEmbed();
+    setRatio(ratio === 'otomatis' ? 'potret' : ratio);
+    if(clean) wrap.classList.add('crop-ig');
+    const f = mkIframe(`https://www.instagram.com/${src.kind}/${encodeURIComponent(src.id)}/embed/`);
+    manualControl(f);
   } else if(src.type === 'vimeo'){
-    ratio = ratio === 'otomatis' ? 'lanskap' : ratio;
-    wrap.classList.add('ratio-' + ratio);
-    const params = `autoplay=0&muted=1&loop=${settings.ulang ? 1 : 0}&title=0&byline=0&portrait=0`;
-    wrap.innerHTML = `<iframe class="sv-media" src="https://player.vimeo.com/video/${encodeURIComponent(src.id)}?${params}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Video"></iframe>`;
+    setRatio(ratio === 'otomatis' ? 'lanskap' : ratio);
+    const f = mkIframe(`https://player.vimeo.com/video/${encodeURIComponent(src.id)}?autoplay=0&muted=1&loop=${s.ulang ? 1 : 0}&title=0&byline=0&portrait=0&dnt=1&controls=${hideCtl ? 0 : 1}`);
+    const post = (o) => { try{ f.contentWindow.postMessage(JSON.stringify(o), '*'); }catch(e){} };
+    f.addEventListener('load', () => ['play','pause','finish'].forEach((v) => post({ method:'addEventListener', value:v })));
+    window.addEventListener('message', (e) => {
+      if(e.source !== f.contentWindow) return;
+      let d = e.data; if(typeof d === 'string'){ try{ d = JSON.parse(d); }catch(_){ return; } }
+      if(!d || !d.event) return;
+      if(d.event === 'play'){ ctl.playing = true; emit(); }
+      else if(d.event === 'pause' || d.event === 'finish'){ ctl.playing = false; emit(); }
+    });
+    ctl.controllable = true;
+    ctl.play = (sound) => { post({ method:'setVolume', value: sound ? 1 : 0 }); post({ method:'play' }); ctl.muted = !sound; };
+    ctl.pause = () => post({ method:'pause' });
+    ctl.restart = () => post({ method:'setCurrentTime', value:0 });
+    ctl.mute = () => { post({ method:'setVolume', value:0 }); ctl.muted = true; emit(); };
+    ctl.unmute = () => { post({ method:'setVolume', value:1 }); ctl.muted = false; emit(); };
   } else {
-    ratio = ratio === 'otomatis' ? 'lanskap' : ratio;
-    wrap.classList.add('ratio-' + ratio);
-    wrap.innerHTML = `<iframe class="sv-media" src="${escapeHtml(src.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Video"></iframe>`;
+    setRatio(ratio === 'otomatis' ? 'lanskap' : ratio);
+    const f = mkIframe(src.src);
+    manualControl(f);
   }
-  return { el: wrap, controller };
+
+  if(clean && (src.type === 'youtube')) wrap.classList.add('crop');
+  if(src.type === 'youtube' && hideCtl) wrap.classList.add('nopointer');
+
+  /* ---- bar tombol di bawah video ---- */
+  if(s.tombol){
+    const bar = document.createElement('div');
+    bar.className = 'sv-bar';
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button'; playBtn.className = 'sv-play';
+    const muteBtn = document.createElement('button');
+    muteBtn.type = 'button'; muteBtn.className = 'sv-mute';
+    const hint = document.createElement('div');
+    hint.className = 'sv-hint';
+    bar.appendChild(playBtn);
+    if(ctl.controllable) bar.appendChild(muteBtn);
+    bar.appendChild(hint);
+    block.appendChild(bar);
+    ctl.ui = () => {
+      if(ctl.controllable){
+        playBtn.innerHTML = ctl.playing ? '⏸ Jeda Video' : '▶ Putar Video';
+        playBtn.setAttribute('aria-pressed', ctl.playing ? 'true' : 'false');
+        muteBtn.textContent = ctl.muted ? '🔇' : '🔊';
+        muteBtn.setAttribute('aria-label', ctl.muted ? 'Nyalakan suara video' : 'Matikan suara video');
+        hint.textContent = ctl.playing && ctl.muted ? 'Video berjalan tanpa suara — ketuk 🔇 untuk menyalakan suara.'
+                          : ctl.playing ? 'Musik latar dikecilkan selama video diputar.' : 'Musik latar akan mengecil otomatis saat video diputar.';
+      } else {
+        playBtn.innerHTML = ctl.playing ? '🎵 Kembalikan Musik Latar' : '🎧 Kecilkan Musik Latar';
+        hint.textContent = ctl.playing ? 'Musik latar sedang dikecilkan.' : 'Putar video di atas, lalu ketuk tombol ini agar musik latar mengecil.';
+      }
+    };
+    playBtn.addEventListener('click', () => {
+      if(ctl.controllable){ ctl.playing ? ctl.pause() : ctl.play(true); }
+      else ctl.setManual(!ctl.playing);
+    });
+    muteBtn.addEventListener('click', () => { ctl.muted ? ctl.unmute() : ctl.mute(); });
+    ctl.ui();
+  }
+  return { el: block, controller: ctl };
 }
 
-/** Pasang video section ke dalam #gallery (Momen Kami) / #story (Cerita Kami), lengkap dengan
- *  ducking musik latar & kontrol jeda/lanjut otomatis berbasis posisi scroll. */
+/** Pasang video ke #gallery / #story: ducking musik berdasar status putar nyata + jeda saat meninggalkan section. */
 function setupSectionVideo(sectionId, anchorEl, rawUrl, tema, prefix){
   const sectionEl = document.getElementById(sectionId);
   if(!sectionEl || !anchorEl) return;
-  sectionEl.querySelectorAll(':scope > .section-video').forEach((n) => n.remove());
+  sectionEl.querySelectorAll(':scope > .section-video-block').forEach((n) => n.remove());
   if(String(tema[prefix + '_aktif'] || 'off').toLowerCase() !== 'on' || !rawUrl) return;
+  const flag = (k, def) => String(tema[prefix + k] || def).toLowerCase() !== 'off';
 
   const built = buildSectionVideoEl(rawUrl, {
     rasio: tema[prefix + '_rasio'] || 'otomatis',
-    ulang: String(tema[prefix + '_ulang'] || 'on').toLowerCase() !== 'off'
+    ulang: flag('_ulang', 'on'),
+    sembunyiInfo: flag('_sembunyi_info', 'on'),
+    sembunyiKontrol: flag('_sembunyi_kontrol', 'on'),
+    tombol: flag('_tombol', 'on')
   });
   if(!built) return;
-  const { el, controller } = built;
-  const posisi = tema[prefix + '_posisi'] || 'atas';
-  if(posisi === 'bawah') anchorEl.insertAdjacentElement('afterend', el);
+  const { el, controller: ctl } = built;
+  if((tema[prefix + '_posisi'] || 'atas') === 'bawah') anchorEl.insertAdjacentElement('afterend', el);
   else anchorEl.insertAdjacentElement('beforebegin', el);
 
-  const autoplay = String(tema[prefix + '_autoplay'] || 'on').toLowerCase() !== 'off';
+  const autoplay = flag('_autoplay', 'on');
   const keluar = tema[prefix + '_keluar'] || 'jeda_lanjut'; // 'jeda_ulang' | 'jeda_lanjut' | 'tetap_putar'
-  let isDucking = false;
+
+  /* musik latar mengecil selama video BENAR-BENAR diputar dengan suara */
+  let ducking = false;
+  ctl.onState = (playing, muted) => {
+    const should = !!playing && !muted;
+    if(should !== ducking){ ducking = should; setMusicDuck(should); }
+  };
+
+  let inView = false;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if(entry.isIntersecting){
-        if(autoplay && controller.controllable) controller.play();
-        if(autoplay && !isDucking){ isDucking = true; setMusicDuck(true); }
-      } else {
-        if(keluar === 'tetap_putar'){
-          if(isDucking){ isDucking = false; setMusicDuck(false); }
-        } else {
-          if(controller.controllable) controller.pause();
-          if(keluar === 'jeda_ulang' && controller.controllable) controller.restart();
-          if(isDucking){ isDucking = false; setMusicDuck(false); }
+      const vis = entry.isIntersecting && (entry.intersectionRatio >= 0.3 || entry.intersectionRect.height >= window.innerHeight * 0.4);
+      if(vis === inView) return;
+      inView = vis;
+      if(inView){
+        if(autoplay && ctl.controllable && !ctl.playing){
+          ctl.play(true);                                              // coba bersuara dulu
+          setTimeout(() => { if(inView && !ctl.playing) ctl.play(false); }, 1500); // diblokir browser → putar senyap
         }
+      } else if(keluar !== 'tetap_putar'){
+        if(ctl.controllable){ ctl.pause(); if(keluar === 'jeda_ulang') ctl.restart(); }
+        else ctl.stopEmbed();
       }
     });
-  }, { threshold: 0.45 });
-  io.observe(sectionEl);
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1] });
+  io.observe(el);
 }
 
 async function apiGet(action, params){
@@ -3185,7 +3306,7 @@ function applyThemeMode(){
    ANIMASI — Motion + Lenis
    ====================================================================== */
 let opened = false, motionStart = 0, lenis = null;
-const MO_SEL = '#home .content > *, #bride h2 ~ *, .couple-card, .arch, .ig-btn, #quotes .eyebrow, .quote-card, #story .center > *, .story-item, #wedding-date .eyebrow, #ng-tanggal, .countdown, .agenda .item, .dresscode, .location-card, #livestream .eyebrow, #livestream h2, #livestream p, .live-btn, #gallery .eyebrow, #gallery h2, .gal-item, .section-video, #wedding-album .eyebrow, #wedding-album h2, .album-media-item, #gift .eyebrow, #gift h2, .gift-card, #comment .eyebrow, #comment h2, #rsvp-form .field, .submit-row, .comment, footer > *';
+const MO_SEL = '#home .content > *, #bride h2 ~ *, .couple-card, .arch, .ig-btn, #quotes .eyebrow, .quote-card, #story .center > *, .story-item, #wedding-date .eyebrow, #ng-tanggal, .countdown, .agenda .item, .dresscode, .location-card, #livestream .eyebrow, #livestream h2, #livestream p, .live-btn, #gallery .eyebrow, #gallery h2, .gal-item, .section-video-block, #wedding-album .eyebrow, #wedding-album h2, .album-media-item, #gift .eyebrow, #gift h2, .gift-card, #comment .eyebrow, #comment h2, #rsvp-form .field, .submit-row, .comment, footer > *';
 const MO_STYLE = {
   naik:  (i) => ({ transform: 'translateY(34px)' }),
   pudar: (i) => ({ transform: 'none' }),
