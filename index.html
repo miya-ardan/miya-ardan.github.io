@@ -313,8 +313,63 @@
     border-radius:14px; overflow:hidden; line-height:0;
   }
   .gallery-grid .gal-item img{ width:100%; height:130px; object-fit:cover; border-radius:14px; }
-  .gallery-grid .gal-item:first-child{ grid-row:span 2; }
-  .gallery-grid .gal-item:first-child img{ height:270px; }
+  .gallery-grid.style-grid .gal-item:first-child{ grid-row:span 2; }
+  .gallery-grid.style-grid .gal-item:first-child img{ height:270px; }
+
+  /* ---- Galeri: gaya Natural (masonry, ukuran & rasio asli foto) ---- */
+  .gallery-grid.style-masonry{
+    display:block; column-count:2; column-gap:.6rem; grid-template-columns:none;
+  }
+  .gallery-grid.style-masonry.kolom-3{ column-count:3; }
+  .gallery-grid.style-masonry .gal-item{
+    display:block; width:100%; margin:0 0 .6rem; break-inside:avoid;
+  }
+  .gallery-grid.style-masonry .gal-item img{ width:100%; height:auto; object-fit:unset; border-radius:14px; }
+  @media (max-width:420px){ .gallery-grid.style-masonry.kolom-3{ column-count:2; } }
+
+  /* ---- Galeri: gaya Bulat (bubble) ---- */
+  .gallery-grid.style-round{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:.9rem; grid-template-columns:none;
+  }
+  .gallery-grid.style-round .gal-item{
+    width:112px; height:112px; border-radius:50%; flex:0 0 auto;
+  }
+  .gallery-grid.style-round .gal-item:nth-child(3n+2){ width:132px; height:132px; margin-top:-10px; }
+  .gallery-grid.style-round .gal-item:nth-child(4n){ width:92px; height:92px; }
+  .gallery-grid.style-round .gal-item img{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
+
+  /* ---- Galeri: gaya Geser (slide/carousel) ---- */
+  .gallery-grid.style-slide{ display:block; grid-template-columns:none; overflow:hidden; }
+  .gal-slide-track{
+    display:flex; transition:transform .45s cubic-bezier(.22,1,.36,1); touch-action:pan-y;
+  }
+  .gal-slide-track .gal-item{ flex:0 0 100%; width:100%; border-radius:18px; }
+  .gal-slide-track .gal-item img{ width:100%; height:320px; object-fit:cover; border-radius:18px; }
+  .gal-slide-nav{ display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:.8rem; }
+  .gal-slide-prev, .gal-slide-next{
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--garis,rgba(0,0,0,.15));
+    background:var(--surface,#fff); color:var(--aksen,#B8892B); font-size:1.3rem; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .gal-slide-dots{ display:flex; gap:.4rem; }
+  .gal-dot{ width:7px; height:7px; border-radius:50%; border:0; padding:0; background:var(--garis,rgba(0,0,0,.2)); cursor:pointer; }
+  .gal-dot.active{ background:var(--aksen,#B8892B); width:18px; border-radius:5px; transition:all .25s; }
+
+  /* ============ VIDEO EMBED (Momen Kami & Cerita Kami) ============ */
+  .section-video{
+    position:relative; width:100%; margin:1.3rem 0; border-radius:18px; overflow:hidden; background:#000;
+  }
+  .section-video.ratio-lanskap{ aspect-ratio:16/9; }
+  .section-video.ratio-potret{ aspect-ratio:9/16; max-width:380px; margin-left:auto; margin-right:auto; }
+  .section-video .sv-media{ position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; }
+  .section-video.embed-native{ background:none; border-radius:0; display:flex; justify-content:center; }
+  .section-video .sv-unmute{
+    position:absolute; right:12px; bottom:12px; z-index:2; width:40px; height:40px; border-radius:50%;
+    background:rgba(0,0,0,.55); color:#fff; border:0; display:none; align-items:center; justify-content:center;
+    cursor:pointer; backdrop-filter:blur(2px);
+  }
+  .section-video .sv-unmute.show{ display:flex; }
+  .section-video .sv-unmute svg{ width:18px; height:18px; }
 
   /* ============ GIFT ============ */
   .gift-card{
@@ -1573,7 +1628,8 @@ const FALLBACK_DATA = {
   ngunduh_embed_aktif: "on", ngunduh_dress_code: "",
   live_channels: "", live_instagram: "", live_youtube: "", live_zoom: "",
   bank_logo: "", bank_logo_2: "",
-  footer_dev_nama: "", footer_instagram_url: "", footer_musik_url: ""
+  footer_dev_nama: "", footer_instagram_url: "", footer_musik_url: "",
+  video_momen_url: "", video_cerita_url: ""
 };
 
 let CFG = FALLBACK_DATA;
@@ -1593,7 +1649,12 @@ const FALLBACK_TEMA = {
   section_livestream: 'on', section_ngunduh: 'on', section_wedding_album: 'on',
   fitur_musik: 'on', fitur_mode: 'both',
   komentar_nama: 'on', komentar_presensi: 'on', komentar_jumlah: 'on', komentar_acara: 'on', komentar_teks: 'on', komentar_aksi: 'on',
-  anim_aktif: 'on', anim_gaya: 'naik', anim_kecepatan: 'normal', anim_daun: 'on', anim_smooth: 'on'
+  anim_aktif: 'on', anim_gaya: 'naik', anim_kecepatan: 'normal', anim_daun: 'on', anim_smooth: 'on',
+  video_momen_aktif: 'off', video_momen_posisi: 'atas', video_momen_rasio: 'otomatis',
+  video_momen_autoplay: 'on', video_momen_ulang: 'on', video_momen_keluar: 'jeda_lanjut',
+  video_cerita_aktif: 'off', video_cerita_posisi: 'atas', video_cerita_rasio: 'otomatis',
+  video_cerita_autoplay: 'on', video_cerita_ulang: 'on', video_cerita_keluar: 'jeda_lanjut',
+  galeri_gaya: 'grid', galeri_kolom: '2', galeri_slide_otomatis: 'off', galeri_slide_interval: '5'
 };
 let TEMA = FALLBACK_TEMA;
 
@@ -1632,8 +1693,189 @@ function escapeHtml(str){
 /* ---- Ikon SVG reusable ---- */
 const ICONS = {
   edit:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>',
-  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>'
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>',
+  speakerOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
 };
+
+/* ======================================================================
+   REVISI: VIDEO EMBED — Momen Kami (#gallery) & Cerita Kami (#story)
+   Mendukung: file video langsung, YouTube, TikTok, Instagram Reels/Post,
+   Vimeo, atau iframe/link lain (generic). Lihat SETUP.md untuk detail
+   keterbatasan tiap sumber (kontrol play/pause/mute/loop penuh hanya
+   tersedia untuk file video & YouTube).
+   ====================================================================== */
+function parseVideoSource(raw){
+  const url = String(raw || '').trim();
+  if(!url) return null;
+  if(/\.(mp4|webm|ogg|ogv|mov)(\?.*)?$/i.test(url)) return { type:'file', src:url };
+  let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/i);
+  if(m) return { type:'youtube', id:m[1], shorts:/\/shorts\//i.test(url) };
+  m = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/i);
+  if(m) return { type:'tiktok', id:m[1], raw:url };
+  m = url.match(/instagram\.com\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/i);
+  if(m) return { type:'instagram', id:m[1], raw:url };
+  m = url.match(/vimeo\.com\/(\d+)/i);
+  if(m) return { type:'vimeo', id:m[1] };
+  return { type:'generic', src:url };
+}
+
+let ytApiPromise = null;
+function ensureYouTubeAPI(){
+  if(window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if(ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if(prev) prev(); resolve(window.YT); };
+    if(!document.querySelector('script[data-yt-api]')){
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.setAttribute('data-yt-api', '1');
+      document.head.appendChild(tag);
+    }
+  });
+  return ytApiPromise;
+}
+function ensureTikTokEmbed(){
+  if(window.tiktokEmbedLoad){ try{ window.tiktokEmbedLoad(); }catch(e){} return; }
+  if(document.querySelector('script[data-tt-embed]')) return;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.tiktok.com/embed.js'; s.setAttribute('data-tt-embed', '1');
+  document.body.appendChild(s);
+}
+function ensureInstagramEmbed(){
+  if(window.instgrm){ try{ window.instgrm.Embeds.process(); }catch(e){} return; }
+  if(document.querySelector('script[data-ig-embed]')) return;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.instagram.com/embed.js'; s.setAttribute('data-ig-embed', '1');
+  s.onload = () => { if(window.instgrm){ try{ window.instgrm.Embeds.process(); }catch(e){} } };
+  document.body.appendChild(s);
+}
+
+/** Bangun elemen video section + controller play/pause/mute (sebatas sumber yang mendukung). */
+function buildSectionVideoEl(rawUrl, settings){
+  const src = parseVideoSource(rawUrl);
+  if(!src) return null;
+  const wrap = document.createElement('div');
+  wrap.className = 'section-video';
+  let ratio = settings.rasio || 'otomatis';
+  let controller = { controllable:false, play(){}, pause(){}, restart(){}, mute(){}, unmute(){} };
+
+  if(src.type === 'file'){
+    wrap.classList.add('ratio-' + (ratio === 'otomatis' ? 'lanskap' : ratio));
+    const vid = document.createElement('video');
+    vid.className = 'sv-media';
+    vid.src = src.src; vid.playsInline = true; vid.preload = 'metadata';
+    vid.loop = !!settings.ulang; vid.muted = true; vid.controls = false;
+    vid.setAttribute('aria-label', 'Video Momen/Cerita');
+    vid.addEventListener('loadedmetadata', () => {
+      if(ratio === 'otomatis' && vid.videoWidth && vid.videoHeight){
+        wrap.classList.remove('ratio-lanskap', 'ratio-potret');
+        wrap.classList.add(vid.videoHeight > vid.videoWidth ? 'ratio-potret' : 'ratio-lanskap');
+      }
+    });
+    wrap.appendChild(vid);
+    const unmuteBtn = document.createElement('button');
+    unmuteBtn.type = 'button'; unmuteBtn.className = 'sv-unmute';
+    unmuteBtn.setAttribute('aria-label', 'Nyalakan suara video');
+    unmuteBtn.innerHTML = ICONS.speakerOff;
+    unmuteBtn.addEventListener('click', (e) => { e.stopPropagation(); vid.muted = false; vid.play().catch(() => {}); unmuteBtn.classList.remove('show'); });
+    wrap.appendChild(unmuteBtn);
+    controller = {
+      controllable: true,
+      play(){ vid.muted = false; vid.play().then(() => unmuteBtn.classList.remove('show')).catch(() => { vid.muted = true; vid.play().catch(() => {}); unmuteBtn.classList.add('show'); }); },
+      pause(){ vid.pause(); },
+      restart(){ try{ vid.currentTime = 0; }catch(e){} },
+      mute(){ vid.muted = true; },
+      unmute(){ vid.muted = false; }
+    };
+  } else if(src.type === 'youtube'){
+    ratio = ratio === 'otomatis' ? (src.shorts ? 'potret' : 'lanskap') : ratio;
+    wrap.classList.add('ratio-' + ratio);
+    const mount = document.createElement('div');
+    mount.className = 'sv-media';
+    wrap.appendChild(mount);
+    const unmuteBtn = document.createElement('button');
+    unmuteBtn.type = 'button'; unmuteBtn.className = 'sv-unmute';
+    unmuteBtn.setAttribute('aria-label', 'Nyalakan suara video');
+    unmuteBtn.innerHTML = ICONS.speakerOff;
+    wrap.appendChild(unmuteBtn);
+    let player = null, ready = false;
+    ensureYouTubeAPI().then((YT) => {
+      player = new YT.Player(mount, {
+        videoId: src.id,
+        playerVars: { autoplay: 0, mute: 1, loop: settings.ulang ? 1 : 0, playlist: settings.ulang ? src.id : undefined, controls: 1, rel: 0, playsinline: 1 },
+        events: { onReady(){ ready = true; } }
+      });
+    });
+    unmuteBtn.addEventListener('click', (e) => { e.stopPropagation(); if(player && ready){ player.unMute(); player.setVolume(100); } unmuteBtn.classList.remove('show'); });
+    controller = {
+      controllable: true,
+      play(){ if(!player || !ready) return; try{ player.mute(); player.playVideo(); unmuteBtn.classList.add('show'); }catch(e){} },
+      pause(){ if(player && ready){ try{ player.pauseVideo(); }catch(e){} } },
+      restart(){ if(player && ready){ try{ player.seekTo(0, true); }catch(e){} } },
+      mute(){ if(player && ready){ try{ player.mute(); }catch(e){} } },
+      unmute(){ if(player && ready){ try{ player.unMute(); unmuteBtn.classList.remove('show'); }catch(e){} } }
+    };
+  } else if(src.type === 'tiktok'){
+    wrap.classList.add('embed-native');
+    wrap.innerHTML = `<blockquote class="tiktok-embed" cite="${escapeHtml(src.raw)}" data-video-id="${escapeHtml(src.id)}" style="max-width:380px;min-width:260px;margin:0 auto;"><section></section></blockquote>`;
+    ensureTikTokEmbed();
+  } else if(src.type === 'instagram'){
+    wrap.classList.add('embed-native');
+    wrap.innerHTML = `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${escapeHtml(src.raw)}" style="margin:0 auto;max-width:380px;width:100%;"></blockquote>`;
+    ensureInstagramEmbed();
+  } else if(src.type === 'vimeo'){
+    ratio = ratio === 'otomatis' ? 'lanskap' : ratio;
+    wrap.classList.add('ratio-' + ratio);
+    const params = `autoplay=0&muted=1&loop=${settings.ulang ? 1 : 0}&title=0&byline=0&portrait=0`;
+    wrap.innerHTML = `<iframe class="sv-media" src="https://player.vimeo.com/video/${encodeURIComponent(src.id)}?${params}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Video"></iframe>`;
+  } else {
+    ratio = ratio === 'otomatis' ? 'lanskap' : ratio;
+    wrap.classList.add('ratio-' + ratio);
+    wrap.innerHTML = `<iframe class="sv-media" src="${escapeHtml(src.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Video"></iframe>`;
+  }
+  return { el: wrap, controller };
+}
+
+/** Pasang video section ke dalam #gallery (Momen Kami) / #story (Cerita Kami), lengkap dengan
+ *  ducking musik latar & kontrol jeda/lanjut otomatis berbasis posisi scroll. */
+function setupSectionVideo(sectionId, anchorEl, rawUrl, tema, prefix){
+  const sectionEl = document.getElementById(sectionId);
+  if(!sectionEl || !anchorEl) return;
+  sectionEl.querySelectorAll(':scope > .section-video').forEach((n) => n.remove());
+  if(String(tema[prefix + '_aktif'] || 'off').toLowerCase() !== 'on' || !rawUrl) return;
+
+  const built = buildSectionVideoEl(rawUrl, {
+    rasio: tema[prefix + '_rasio'] || 'otomatis',
+    ulang: String(tema[prefix + '_ulang'] || 'on').toLowerCase() !== 'off'
+  });
+  if(!built) return;
+  const { el, controller } = built;
+  const posisi = tema[prefix + '_posisi'] || 'atas';
+  if(posisi === 'bawah') anchorEl.insertAdjacentElement('afterend', el);
+  else anchorEl.insertAdjacentElement('beforebegin', el);
+
+  const autoplay = String(tema[prefix + '_autoplay'] || 'on').toLowerCase() !== 'off';
+  const keluar = tema[prefix + '_keluar'] || 'jeda_lanjut'; // 'jeda_ulang' | 'jeda_lanjut' | 'tetap_putar'
+  let isDucking = false;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if(entry.isIntersecting){
+        if(autoplay && controller.controllable) controller.play();
+        if(autoplay && !isDucking){ isDucking = true; setMusicDuck(true); }
+      } else {
+        if(keluar === 'tetap_putar'){
+          if(isDucking){ isDucking = false; setMusicDuck(false); }
+        } else {
+          if(controller.controllable) controller.pause();
+          if(keluar === 'jeda_ulang' && controller.controllable) controller.restart();
+          if(isDucking){ isDucking = false; setMusicDuck(false); }
+        }
+      }
+    });
+  }, { threshold: 0.45 });
+  io.observe(sectionEl);
+}
 
 async function apiGet(action, params){
   if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_URL') === 0){
@@ -2071,6 +2313,7 @@ function renderConfig(cfg){
         <p>${escapeHtml(isi || '')}</p>
       </div>
     </div>`).join('');
+  setupSectionVideo('story', $('story-list'), cfg.video_cerita_url, TEMA, 'video_cerita');  /* REVISI: video Cerita Kami */
 
   setText('cd-tanggal', cfg.tanggal_tampil);
   setText('waktu-akad', cfg.waktu_akad);
@@ -2110,12 +2353,7 @@ function renderConfig(cfg){
     }
   }
 
-  const urls = String(cfg.galeri_url || '').split(',').map(s => s.trim()).filter(Boolean);
-  /* REVISI: tambah data-gallery-idx untuk modal media */
-  $('gallery-grid').innerHTML = urls.map((u, i) => `
-    <button type="button" class="gal-item" data-gallery-idx="${i}" aria-label="Buka foto ${i+1} dari ${urls.length}">
-      <img src="${escapeHtml(u)}" alt="Foto galeri ${i+1} dari ${urls.length}" loading="lazy" decoding="async">
-    </button>`).join('');
+  renderGaleri(cfg, TEMA);                             /* REVISI: layout galeri + video Momen Kami */
 
   setBank('bank-logo', 'bank-nama', cfg.bank_logo, cfg.bank_nama);
   setText('bank-anama', cfg.bank_atas_nama);
@@ -2156,6 +2394,78 @@ function renderConfig(cfg){
   startCountdown(cfg.tanggal_acara_iso);
 }
 
+/* ======================================================================
+   REVISI: LAYOUT GALERI MOMEN KAMI (grid / natural-masonry / bulat / geser)
+   + pemasangan video embed Momen Kami
+   ====================================================================== */
+function renderGaleri(cfg, tema){
+  const urls = String(cfg.galeri_url || '').split(',').map(s => s.trim()).filter(Boolean);
+  const grid = $('gallery-grid');
+  const gaya = tema.galeri_gaya || 'grid';
+  grid.className = 'gallery-grid style-' + gaya + (gaya === 'masonry' ? ' kolom-' + (tema.galeri_kolom || '2') : '');
+
+  if(gaya === 'slide'){
+    grid.innerHTML = `
+      <div class="gal-slide-track" id="galSlideTrack">
+        ${urls.map((u, i) => `
+        <button type="button" class="gal-item" data-gallery-idx="${i}" aria-label="Buka foto ${i+1} dari ${urls.length}">
+          <img src="${escapeHtml(u)}" alt="Foto galeri ${i+1} dari ${urls.length}" loading="lazy" decoding="async">
+        </button>`).join('')}
+      </div>
+      ${urls.length > 1 ? `<div class="gal-slide-nav">
+        <button type="button" class="gal-slide-prev" aria-label="Foto sebelumnya">‹</button>
+        <div class="gal-slide-dots" id="galSlideDots"></div>
+        <button type="button" class="gal-slide-next" aria-label="Foto berikutnya">›</button>
+      </div>` : ''}`;
+    if(urls.length > 1) setupGallerySlide(urls.length, tema);
+  } else {
+    grid.innerHTML = urls.map((u, i) => `
+      <button type="button" class="gal-item" data-gallery-idx="${i}" aria-label="Buka foto ${i+1} dari ${urls.length}">
+        <img src="${escapeHtml(u)}" alt="Foto galeri ${i+1} dari ${urls.length}" loading="lazy" decoding="async">
+      </button>`).join('');
+  }
+
+  setupSectionVideo('gallery', grid, cfg.video_momen_url, tema, 'video_momen');
+}
+
+function setupGallerySlide(count, tema){
+  const grid = $('gallery-grid');
+  const track = $('galSlideTrack');
+  const dotsWrap = $('galSlideDots');
+  if(!track) return;
+  if(dotsWrap){
+    dotsWrap.innerHTML = Array.from({ length: count }).map((_, i) =>
+      `<button type="button" class="gal-dot${i === 0 ? ' active' : ''}" data-dot="${i}" aria-label="Ke foto ${i+1}"></button>`).join('');
+  }
+  let idx = 0, timer = null;
+  function goTo(i){
+    idx = (i + count) % count;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    if(dotsWrap) Array.from(dotsWrap.children).forEach((d, di) => d.classList.toggle('active', di === idx));
+  }
+  const prevBtn = grid.querySelector('.gal-slide-prev'), nextBtn = grid.querySelector('.gal-slide-next');
+  if(prevBtn) prevBtn.addEventListener('click', () => { goTo(idx - 1); resetAuto(); });
+  if(nextBtn) nextBtn.addEventListener('click', () => { goTo(idx + 1); resetAuto(); });
+  if(dotsWrap) dotsWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dot]');
+    if(b){ goTo(parseInt(b.dataset.dot, 10) || 0); resetAuto(); }
+  });
+  function startAuto(){
+    if(String(tema.galeri_slide_otomatis || 'off').toLowerCase() !== 'on') return;
+    const sec = parseFloat(tema.galeri_slide_interval) || 5;
+    timer = setInterval(() => goTo(idx + 1), Math.max(2, sec) * 1000);
+  }
+  function resetAuto(){ if(timer){ clearInterval(timer); timer = null; } startAuto(); }
+  startAuto();
+  let startX = null;
+  track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    if(startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if(Math.abs(dx) > 40){ goTo(idx + (dx < 0 ? 1 : -1)); resetAuto(); }
+    startX = null;
+  }, { passive: true });
+}
 
 /* ======================================================================
    INSTAGRAM, LIVE STREAMING, NGUNDUH MANTU
@@ -2572,6 +2882,23 @@ document.addEventListener('keydown', (e) => {
 /* ======================================================================
    MUSIK LATAR
    ====================================================================== */
+/* REVISI: ducking musik latar saat section berisi video sedang tampil di layar */
+const MUSIC_VOL_NORMAL = 1, MUSIC_VOL_DUCK = 0.12;
+let duckActiveCount = 0, duckRAF = null;
+function setMusicDuck(active){
+  duckActiveCount = Math.max(0, duckActiveCount + (active ? 1 : -1));
+  const audio = $('bg-music'); if(!audio) return;
+  const target = duckActiveCount > 0 ? MUSIC_VOL_DUCK : MUSIC_VOL_NORMAL;
+  if(duckRAF) cancelAnimationFrame(duckRAF);
+  const start = audio.volume, t0 = performance.now(), dur = 450;
+  function step(t){
+    const p = Math.min(1, (t - t0) / dur);
+    audio.volume = Math.min(1, Math.max(0, start + (target - start) * p));
+    if(p < 1) duckRAF = requestAnimationFrame(step); else duckRAF = null;
+  }
+  duckRAF = requestAnimationFrame(step);
+}
+
 let userMuted = false, unlockBound = false;
 function setupMusic(url){
   const audio = $('bg-music');
@@ -2858,7 +3185,7 @@ function applyThemeMode(){
    ANIMASI — Motion + Lenis
    ====================================================================== */
 let opened = false, motionStart = 0, lenis = null;
-const MO_SEL = '#home .content > *, #bride h2 ~ *, .couple-card, .arch, .ig-btn, #quotes .eyebrow, .quote-card, #story .center > *, .story-item, #wedding-date .eyebrow, #ng-tanggal, .countdown, .agenda .item, .dresscode, .location-card, #livestream .eyebrow, #livestream h2, #livestream p, .live-btn, #gallery .eyebrow, #gallery h2, .gal-item, #wedding-album .eyebrow, #wedding-album h2, .album-media-item, #gift .eyebrow, #gift h2, .gift-card, #comment .eyebrow, #comment h2, #rsvp-form .field, .submit-row, .comment, footer > *';
+const MO_SEL = '#home .content > *, #bride h2 ~ *, .couple-card, .arch, .ig-btn, #quotes .eyebrow, .quote-card, #story .center > *, .story-item, #wedding-date .eyebrow, #ng-tanggal, .countdown, .agenda .item, .dresscode, .location-card, #livestream .eyebrow, #livestream h2, #livestream p, .live-btn, #gallery .eyebrow, #gallery h2, .gal-item, .section-video, #wedding-album .eyebrow, #wedding-album h2, .album-media-item, #gift .eyebrow, #gift h2, .gift-card, #comment .eyebrow, #comment h2, #rsvp-form .field, .submit-row, .comment, footer > *';
 const MO_STYLE = {
   naik:  (i) => ({ transform: 'translateY(34px)' }),
   pudar: (i) => ({ transform: 'none' }),
