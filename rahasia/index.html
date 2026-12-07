@@ -826,6 +826,53 @@
         }
         .tema-preview-box .tp-sections .chip.off{ opacity:0.3; filter:grayscale(1); }
 
+        /* ===== REVISI: Video & Galeri — layout kiri (pengaturan) / kanan (preview live) ===== */
+        .vg-split{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:1rem; align-items:start; }
+        @media (max-width:980px){ .vg-split{ grid-template-columns:1fr; } }
+        .vg-col-preview{ position:sticky; top:1rem; }
+        @media (max-width:980px){ .vg-col-preview{ position:static; } }
+        .vg-phone{
+            width:100%; max-width:300px; margin:0.4rem auto 0; border-radius:28px; background:#15110d; padding:10px 8px;
+            box-shadow:0 10px 28px rgba(0,0,0,.18);
+        }
+        .vg-phone-notch{ width:60px; height:6px; border-radius:4px; background:#000; margin:0 auto 6px; opacity:.5; }
+        .vg-phone-screen{
+            background:#FAF6EC; color:#2B2620; border-radius:20px; overflow:hidden; min-height:420px;
+            font-family:'Jost',sans-serif; font-size:0.68rem; padding-bottom:1rem;
+        }
+        .vg-sec{ padding:0.9rem 0.8rem 0.2rem; }
+        .vg-sec .vg-eyebrow{ font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:#B8892B; font-weight:600; text-align:center; }
+        .vg-sec .vg-title{ font-family:'Cormorant Garamond',serif; font-size:1.15rem; text-align:center; margin:0.2rem 0 0.7rem; }
+        .vg-video-ph{
+            position:relative; border-radius:12px; overflow:hidden; background:linear-gradient(135deg,#2a2a2a,#111); margin-bottom:0.6rem;
+            display:flex; align-items:center; justify-content:center; color:#fff;
+        }
+        .vg-video-ph.ratio-lanskap{ aspect-ratio:16/9; width:100%; }
+        .vg-video-ph.ratio-potret{ aspect-ratio:9/16; width:62%; margin-left:auto; margin-right:auto; }
+        .vg-video-ph .vg-play{ width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.22); display:flex; align-items:center; justify-content:center; font-size:0.7rem; }
+        .vg-video-ph .vg-badge{ position:absolute; left:6px; top:6px; font-size:0.5rem; background:rgba(0,0,0,.5); padding:0.15rem 0.4rem; border-radius:999px; letter-spacing:.04em; text-transform:uppercase; }
+        .vg-video-ph .vg-off-note{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:0.58rem; color:rgba(255,255,255,.6); text-align:center; padding:0 0.6rem; }
+        .vg-gallery{ display:grid; grid-template-columns:repeat(2,1fr); gap:0.3rem; }
+        .vg-gallery .vg-ph{ background:linear-gradient(135deg,#e6dcc6,#cdbd98); border-radius:8px; aspect-ratio:1; }
+        .vg-gallery.style-grid .vg-ph:first-child{ grid-row:span 2; }
+        .vg-gallery.style-masonry{ display:block; column-count:2; column-gap:.3rem; }
+        .vg-gallery.style-masonry.kolom-3{ column-count:3; }
+        .vg-gallery.style-masonry .vg-ph{ width:100%; margin-bottom:.3rem; aspect-ratio:auto; height:38px; }
+        .vg-gallery.style-masonry .vg-ph:nth-child(2n){ height:58px; }
+        .vg-gallery.style-round{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+        .vg-gallery.style-round .vg-ph{ border-radius:50%; width:44px; height:44px; }
+        .vg-gallery.style-round .vg-ph:nth-child(3n+2){ width:54px; height:54px; margin-top:-4px; }
+        .vg-gallery.style-slide{ display:flex; gap:0.3rem; overflow:hidden; }
+        .vg-gallery.style-slide .vg-ph{ flex:0 0 72%; aspect-ratio:4/3; }
+        .vg-gallery .vg-dots{ grid-column:1/-1; display:flex; justify-content:center; gap:3px; margin-top:0.3rem; }
+        .vg-gallery .vg-dots span{ width:4px; height:4px; border-radius:50%; background:#cdbd98; }
+        .vg-gallery .vg-dots span:first-child{ width:10px; border-radius:3px; background:#B8892B; }
+        .vg-story-item{ display:flex; gap:0.5rem; margin-bottom:0.5rem; align-items:flex-start; }
+        .vg-story-item .vg-num{ font-family:'Cormorant Garamond',serif; color:#B8892B; font-size:0.9rem; }
+        .vg-story-item .vg-lines{ flex:1; }
+        .vg-story-item .vg-lines span{ display:block; height:5px; border-radius:3px; background:#e6dcc6; margin-bottom:3px; }
+        .vg-story-item .vg-lines span:first-child{ width:55%; background:#cdbd98; height:6px; }
+
         .section-toggle-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:0.6rem; }
         .section-toggle-item{
             display:flex; align-items:center; gap:0.6rem; font-size:0.85rem; padding:0.65rem 0.85rem;
@@ -994,6 +1041,10 @@
             <a href="#" data-section="tema">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h10a2 2 0 002-2v-4a2 2 0 00-2-2h-2.5M7 21v-4"/><circle cx="7" cy="7" r="1"/></svg>
                 Tampilan Undangan
+            </a>
+            <a href="#" data-section="video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                Video &amp; Galeri
             </a>
             <a href="#" data-section="meta">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
@@ -1405,6 +1456,131 @@
                 <p class="msg" id="temaMsg" style="font-size:0.8rem;margin-top:0.4rem;"></p>
             </div>
 
+        </div>
+
+        <!-- ===== SECTION: VIDEO & GALERI (REVISI) ===== -->
+        <div id="section-video" class="section-content" style="display:none;">
+            <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin:0 0 0.9rem;">
+                Atur video yang tampil di <b>Momen Kami</b> (galeri foto) dan <b>Cerita Kami</b>, serta gaya tampilan foto galeri. Pengaturan di kiri langsung terlihat di pratinjau sebelah kanan — tidak perlu simpan dulu untuk mengeceknya.
+            </p>
+            <div class="vg-split">
+                <div class="vg-col-settings">
+
+                    <div class="panel">
+                        <div class="panel-title"><span>🎬 Video — Momen Kami</span></div>
+                        <label class="section-toggle-item"><input type="checkbox" id="vgMomenAktif"><span>Tampilkan video di section Momen Kami</span></label>
+                        <div id="vgMomenBody" style="margin-top:0.7rem;">
+                            <label style="display:block;font-size:0.78rem;color:var(--muted);margin-bottom:0.3rem;">Link video (YouTube / TikTok / Instagram Reels / Vimeo / mp4 langsung)</label>
+                            <input type="text" id="vgMomenUrl" placeholder="https://youtu.be/..." style="width:100%;margin-bottom:0.8rem;">
+
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0 0 0.4rem;">Posisi terhadap foto galeri</p>
+                            <div class="option-buttons" id="vgMomenPosisi">
+                                <button class="btn-sm" data-val="atas" type="button">⬆️ Di atas foto</button>
+                                <button class="btn-sm" data-val="bawah" type="button">⬇️ Di bawah foto</button>
+                            </div>
+
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0.9rem 0 0.4rem;">Rasio tampilan video</p>
+                            <div class="option-buttons" id="vgMomenRasio">
+                                <button class="btn-sm" data-val="otomatis" type="button">✨ Otomatis</button>
+                                <button class="btn-sm" data-val="potret" type="button">📱 Potret</button>
+                                <button class="btn-sm" data-val="lanskap" type="button">🖥️ Lanskap</button>
+                            </div>
+
+                            <label class="section-toggle-item" style="margin-top:0.9rem;"><input type="checkbox" id="vgMomenAutoplay"><span>▶️ Putar otomatis saat tamu sampai di section ini</span></label>
+                            <label class="section-toggle-item"><input type="checkbox" id="vgMomenUlang"><span>🔁 Ulangi terus (loop) — jika mati, video berhenti setelah 1 kali putar</span></label>
+
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0.9rem 0 0.4rem;">Saat tamu scroll meninggalkan section ini</p>
+                            <div class="option-buttons" id="vgMomenKeluar">
+                                <button class="btn-sm" data-val="jeda_lanjut" type="button">⏸️ Jeda, lanjut dari posisi terakhir</button>
+                                <button class="btn-sm" data-val="jeda_ulang" type="button">⏮️ Jeda &amp; ulang dari awal</button>
+                                <button class="btn-sm" data-val="tetap_putar" type="button">🎵 Tetap diputar di latar</button>
+                            </div>
+                            <p style="font-size:0.74rem;color:var(--muted);margin-top:0.5rem;">
+                                Musik latar otomatis mengecil saat tamu berada di section ini (jika autoplay aktif) dan kembali normal saat tamu meninggalkannya. Khusus TikTok &amp; Instagram: kontrol putar/jeda/ulang mengikuti pemutar bawaan platform tersebut, di luar kendali pengaturan ini.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="panel" style="margin-top:0.5rem;">
+                        <div class="panel-title"><span>💌 Video — Cerita Kami</span></div>
+                        <label class="section-toggle-item"><input type="checkbox" id="vgCeritaAktif"><span>Tampilkan video di section Cerita Kami</span></label>
+                        <div id="vgCeritaBody" style="margin-top:0.7rem;">
+                            <label style="display:block;font-size:0.78rem;color:var(--muted);margin-bottom:0.3rem;">Link video (YouTube / TikTok / Instagram Reels / Vimeo / mp4 langsung)</label>
+                            <input type="text" id="vgCeritaUrl" placeholder="https://youtu.be/..." style="width:100%;margin-bottom:0.8rem;">
+
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0 0 0.4rem;">Posisi terhadap teks cerita</p>
+                            <div class="option-buttons" id="vgCeritaPosisi">
+                                <button class="btn-sm" data-val="atas" type="button">⬆️ Di atas teks</button>
+                                <button class="btn-sm" data-val="bawah" type="button">⬇️ Di bawah teks</button>
+                            </div>
+
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0.9rem 0 0.4rem;">Rasio tampilan video</p>
+                            <div class="option-buttons" id="vgCeritaRasio">
+                                <button class="btn-sm" data-val="otomatis" type="button">✨ Otomatis</button>
+                                <button class="btn-sm" data-val="potret" type="button">📱 Potret</button>
+                                <button class="btn-sm" data-val="lanskap" type="button">🖥️ Lanskap</button>
+                            </div>
+
+                            <label class="section-toggle-item" style="margin-top:0.9rem;"><input type="checkbox" id="vgCeritaAutoplay"><span>▶️ Putar otomatis saat tamu sampai di section ini</span></label>
+                            <label class="section-toggle-item"><input type="checkbox" id="vgCeritaUlang"><span>🔁 Ulangi terus (loop) — jika mati, video berhenti setelah 1 kali putar</span></label>
+
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0.9rem 0 0.4rem;">Saat tamu scroll meninggalkan section ini</p>
+                            <div class="option-buttons" id="vgCeritaKeluar">
+                                <button class="btn-sm" data-val="jeda_lanjut" type="button">⏸️ Jeda, lanjut dari posisi terakhir</button>
+                                <button class="btn-sm" data-val="jeda_ulang" type="button">⏮️ Jeda &amp; ulang dari awal</button>
+                                <button class="btn-sm" data-val="tetap_putar" type="button">🎵 Tetap diputar di latar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel" style="margin-top:0.5rem;">
+                        <div class="panel-title"><span>🖼️ Layout Foto — Momen Kami</span></div>
+                        <p style="font-size:0.78rem;color:var(--muted);margin:0 0 0.6rem;">Pilih gaya tampilan galeri foto. Lightbox (klik foto untuk memperbesar) tetap aktif di semua gaya.</p>
+                        <div class="option-buttons" id="vgGaleriGaya">
+                            <button class="btn-sm" data-val="grid" type="button">▦ Grid Klasik</button>
+                            <button class="btn-sm" data-val="masonry" type="button">🧱 Natural (ukuran asli)</button>
+                            <button class="btn-sm" data-val="round" type="button">⚪ Bulat (bubble)</button>
+                            <button class="btn-sm" data-val="slide" type="button">🎠 Geser (slide)</button>
+                        </div>
+
+                        <div id="vgKolomWrap" style="margin-top:0.9rem;">
+                            <p style="font-size:0.78rem;color:var(--muted);margin:0 0 0.4rem;">Jumlah kolom (gaya Natural)</p>
+                            <div class="option-buttons" id="vgGaleriKolom">
+                                <button class="btn-sm" data-val="2" type="button">2 Kolom</button>
+                                <button class="btn-sm" data-val="3" type="button">3 Kolom</button>
+                            </div>
+                        </div>
+
+                        <div id="vgSlideWrap" style="margin-top:0.9rem;">
+                            <label class="section-toggle-item"><input type="checkbox" id="vgSlideOtomatis"><span>⏱️ Geser otomatis (autoplay carousel)</span></label>
+                            <label style="display:block;font-size:0.78rem;color:var(--muted);margin:0.6rem 0 0.3rem;">Jeda antar foto (detik)</label>
+                            <input type="number" id="vgSlideInterval" min="2" max="15" step="0.5" style="width:120px;">
+                        </div>
+                    </div>
+
+                    <div class="panel" style="margin-top:0.5rem;">
+                        <div class="actions">
+                            <button class="btn-sm primary" id="saveVideoGaleriBtn">💾 Simpan Video &amp; Galeri</button>
+                        </div>
+                        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem;">Link video Momen Kami/Cerita Kami juga tersedia di tab <b>Data Mempelai</b>, dan akan ikut tersimpan dari sini.</p>
+                        <p class="msg" id="videoGaleriMsg" style="font-size:0.8rem;margin-top:0.4rem;"></p>
+                    </div>
+
+                </div>
+
+                <div class="vg-col-preview">
+                    <div class="panel vg-preview-panel">
+                        <div class="panel-title"><span>🔴 Pratinjau Live</span></div>
+                        <div class="vg-phone">
+                            <div class="vg-phone-notch"></div>
+                            <div class="vg-phone-screen" id="vgPreviewScreen"><!-- diisi JS --></div>
+                        </div>
+                        <p style="font-size:0.72rem;color:var(--muted);margin-top:0.7rem;line-height:1.5;">
+                            Pratinjau skematik — menunjukkan posisi, rasio &amp; gaya sesuai pengaturan. Tampilan asli (termasuk suara &amp; autoplay) berlaku di situs undangan sesungguhnya.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- ===== SECTION: ATUR METADATA ===== -->
@@ -1946,7 +2122,14 @@
             section_livestream: 'on', section_ngunduh: 'on', section_wedding_album: 'on',
             fitur_musik: 'on', fitur_mode: 'both',
             komentar_nama: 'on', komentar_presensi: 'on', komentar_jumlah: 'on', komentar_acara: 'on', komentar_teks: 'on', komentar_aksi: 'on',
-            anim_aktif: 'on', anim_gaya: 'naik', anim_kecepatan: 'normal', anim_daun: 'on', anim_smooth: 'on'
+            anim_aktif: 'on', anim_gaya: 'naik', anim_kecepatan: 'normal', anim_daun: 'on', anim_smooth: 'on',
+            // REVISI: Video embed Momen Kami & Cerita Kami
+            video_momen_aktif: 'off', video_momen_posisi: 'atas', video_momen_rasio: 'otomatis',
+            video_momen_autoplay: 'on', video_momen_ulang: 'on', video_momen_keluar: 'jeda_lanjut',
+            video_cerita_aktif: 'off', video_cerita_posisi: 'atas', video_cerita_rasio: 'otomatis',
+            video_cerita_autoplay: 'on', video_cerita_ulang: 'on', video_cerita_keluar: 'jeda_lanjut',
+            // REVISI: Gaya layout galeri foto Momen Kami
+            galeri_gaya: 'grid', galeri_kolom: '2', galeri_slide_otomatis: 'off', galeri_slide_interval: '5'
         };
         let temaState = { ...FALLBACK_TEMA };
         let temaPreviewMode = 'light';
@@ -2274,6 +2457,139 @@
                 if (!await showConfirm('Kembalikan ke preset "Emerald Gold" bawaan? Warna kustom yang belum disimpan akan hilang.')) return;
                 temaState = { ...FALLBACK_TEMA };
                 renderTemaTab();
+            });
+        }
+
+        // ========================================================================
+        //  REVISI: VIDEO & GALERI — Momen Kami (#gallery) & Cerita Kami (#story)
+        //  Menu terpisah: pengaturan di kiri, pratinjau live di kanan.
+        // ========================================================================
+        const VG_OPTION_GROUPS = [
+            ['vgMomenPosisi', 'video_momen_posisi'], ['vgMomenRasio', 'video_momen_rasio'], ['vgMomenKeluar', 'video_momen_keluar'],
+            ['vgCeritaPosisi', 'video_cerita_posisi'], ['vgCeritaRasio', 'video_cerita_rasio'], ['vgCeritaKeluar', 'video_cerita_keluar'],
+            ['vgGaleriGaya', 'galeri_gaya'], ['vgGaleriKolom', 'galeri_kolom']
+        ];
+        const VG_TOGGLES = [
+            ['vgMomenAktif', 'video_momen_aktif'], ['vgMomenAutoplay', 'video_momen_autoplay'], ['vgMomenUlang', 'video_momen_ulang'],
+            ['vgCeritaAktif', 'video_cerita_aktif'], ['vgCeritaAutoplay', 'video_cerita_autoplay'], ['vgCeritaUlang', 'video_cerita_ulang'],
+            ['vgSlideOtomatis', 'galeri_slide_otomatis']
+        ];
+
+        function vgDetectRasio(url, rasio){
+            if (rasio && rasio !== 'otomatis') return rasio;
+            const u = String(url || '');
+            if (/tiktok\.com/i.test(u) || /instagram\.com\/(reel|p|tv)/i.test(u)) return 'potret';
+            if (/youtube\.com\/shorts\//i.test(u) || /youtu\.be\/.+/i.test(u) && /shorts/i.test(u)) return 'potret';
+            return 'lanskap';
+        }
+
+        function renderVideoGaleriTab() {
+            $('vgMomenAktif').checked = temaState.video_momen_aktif !== 'off';
+            $('vgCeritaAktif').checked = temaState.video_cerita_aktif !== 'off';
+            $('vgMomenUrl').value = configData.video_momen_url || '';
+            $('vgCeritaUrl').value = configData.video_cerita_url || '';
+            $('vgSlideInterval').value = temaState.galeri_slide_interval || '5';
+
+            VG_TOGGLES.forEach(([id, key]) => { const el = $(id); if (el) el.checked = temaState[key] !== 'off'; });
+            VG_OPTION_GROUPS.forEach(([groupId, key]) => {
+                qsa(`#${groupId} [data-val]`).forEach(b => b.classList.toggle('active', b.dataset.val === (temaState[key] || '')));
+            });
+
+            const gaya = temaState.galeri_gaya || 'grid';
+            $('vgKolomWrap').style.display = gaya === 'masonry' ? '' : 'none';
+            $('vgSlideWrap').style.display = gaya === 'slide' ? '' : 'none';
+
+            updateVgPreview();
+        }
+
+        function updateVgPreview() {
+            const screen = $('vgPreviewScreen'); if (!screen) return;
+            const momenOn = temaState.video_momen_aktif !== 'off' && !!configData.video_momen_url;
+            const ceritaOn = temaState.video_cerita_aktif !== 'off' && !!configData.video_cerita_url;
+            const gaya = temaState.galeri_gaya || 'grid';
+
+            const videoBlock = (on, url, rasio, autoplay) => {
+                if (!on) return '';
+                const r = vgDetectRasio(url, rasio);
+                const platform = /tiktok\.com/i.test(url || '') ? 'TikTok' : /instagram\.com/i.test(url || '') ? 'Instagram' : /youtu\.?be/i.test(url || '') ? 'YouTube' : /vimeo\.com/i.test(url || '') ? 'Vimeo' : /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url || '') ? 'File Video' : (url ? 'Video' : '');
+                return `<div class="vg-video-ph ratio-${r}">
+                    ${platform ? `<span class="vg-badge">${platform}</span>` : ''}
+                    ${url ? `<span class="vg-play">${autoplay ? '▶' : '❚❚'}</span>` : `<span class="vg-off-note">Isi link video di tab Data Mempelai</span>`}
+                </div>`;
+            };
+
+            const galeriBlock = () => {
+                const items = Array.from({ length: gaya === 'slide' ? 3 : 6 });
+                const dots = gaya === 'slide' ? `<div class="vg-dots">${items.map(() => '<span></span>').join('')}</div>` : '';
+                const kolomCls = gaya === 'masonry' ? ' kolom-' + (temaState.galeri_kolom || '2') : '';
+                return `<div class="vg-gallery style-${gaya}${kolomCls}">${items.map(() => '<div class="vg-ph"></div>').join('')}${dots}</div>`;
+            };
+
+            const momenPosisi = temaState.video_momen_posisi || 'atas';
+            const ceritaPosisi = temaState.video_cerita_posisi || 'atas';
+            const momenVideo = videoBlock(momenOn, configData.video_momen_url, temaState.video_momen_rasio, temaState.video_momen_autoplay !== 'off');
+            const ceritaVideo = videoBlock(ceritaOn, configData.video_cerita_url, temaState.video_cerita_rasio, temaState.video_cerita_autoplay !== 'off');
+
+            const storyItems = ['Awal Bertemu', 'Lamaran'].map((_, i) => `
+                <div class="vg-story-item"><div class="vg-num">${i + 1}</div><div class="vg-lines"><span></span><span></span><span></span></div></div>`).join('');
+
+            screen.innerHTML = `
+                <div class="vg-sec">
+                    <div class="vg-eyebrow">Perjalanan Kami</div>
+                    <div class="vg-title">Cerita Kami</div>
+                    ${ceritaPosisi === 'atas' ? ceritaVideo : ''}
+                    ${storyItems}
+                    ${ceritaPosisi === 'bawah' ? ceritaVideo : ''}
+                </div>
+                <div class="vg-sec">
+                    <div class="vg-eyebrow">Galeri</div>
+                    <div class="vg-title">Momen Kami</div>
+                    ${momenPosisi === 'atas' ? momenVideo : ''}
+                    ${galeriBlock()}
+                    ${momenPosisi === 'bawah' ? momenVideo : ''}
+                </div>`;
+        }
+
+        function wireVideoGaleriEvents() {
+            VG_TOGGLES.forEach(([id, key]) => {
+                const el = $(id);
+                if (el) el.addEventListener('change', (e) => { temaState[key] = e.target.checked ? 'on' : 'off'; renderVideoGaleriTab(); });
+            });
+            VG_OPTION_GROUPS.forEach(([groupId]) => {
+                const group = $(groupId); if (!group) return;
+                group.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-val]'); if (!btn) return;
+                    const key = VG_OPTION_GROUPS.find(([g]) => g === groupId)[1];
+                    temaState[key] = btn.dataset.val;
+                    renderVideoGaleriTab();
+                });
+            });
+            $('vgMomenUrl').addEventListener('input', (e) => { configData.video_momen_url = e.target.value; updateVgPreview(); });
+            $('vgCeritaUrl').addEventListener('input', (e) => { configData.video_cerita_url = e.target.value; updateVgPreview(); });
+            $('vgSlideInterval').addEventListener('input', (e) => { temaState.galeri_slide_interval = e.target.value; });
+
+            $('saveVideoGaleriBtn').addEventListener('click', async () => {
+                const msg = $('videoGaleriMsg');
+                msg.textContent = 'Menyimpan...';
+                msg.style.color = 'var(--muted)';
+                try {
+                    const resTema = await apiPost({ action: 'save_theme', token: getToken(), tema: temaState });
+                    if (handleSessionError(resTema.error)) return;
+                    if (!resTema.ok) throw new Error(resTema.error || 'Gagal menyimpan pengaturan tampilan.');
+                    if (resTema.tema) temaState = { ...FALLBACK_TEMA, ...resTema.tema };
+
+                    const resMempelai = await apiPost({ action: 'save_mempelai', token: getToken(), fields: { video_momen_url: configData.video_momen_url || '', video_cerita_url: configData.video_cerita_url || '' } });
+                    if (handleSessionError(resMempelai.error)) return;
+                    if (!resMempelai.ok) throw new Error(resMempelai.error || 'Gagal menyimpan link video.');
+                    if (resMempelai.data) configData = { ...FALLBACK_CONFIG, ...resMempelai.data };
+
+                    msg.textContent = '✅ Tersimpan. Situs undangan tamu akan memakai pengaturan video & galeri yang baru.';
+                    msg.style.color = '#3f9a58';
+                    renderVideoGaleriTab();
+                } catch (err) {
+                    msg.textContent = '❌ ' + err.message;
+                    msg.style.color = 'var(--danger, #c65b5b)';
+                }
             });
         }
 
@@ -2960,13 +3276,15 @@
                 ['cerita_3_judul', 'Kisah Tahap 3 — Judul', 'text'],
                 ['cerita_3_isi', 'Kisah Tahap 3 — Isi', 'textarea'],
                 ['cerita_4_judul', 'Kisah Tahap 4 — Judul', 'text'],
-                ['cerita_4_isi', 'Kisah Tahap 4 — Isi', 'textarea']
+                ['cerita_4_isi', 'Kisah Tahap 4 — Isi', 'textarea'],
+                ['video_cerita_url', 'Link Video Cerita Kami (YouTube/TikTok/IG Reels/Vimeo/mp4) — atur tampilan di tab Tampilan Undangan > Video & Galeri', 'text']
             ]},
             { title: '🖼️ Media', fields: [
                 ['foto_cover_url', 'URL Foto Cover', 'text'],
                 ['foto_pria_url', 'URL Foto Pria', 'text'],
                 ['foto_wanita_url', 'URL Foto Wanita', 'text'],
                 ['galeri_url', 'URL Galeri (pisahkan koma)', 'textarea'],
+                ['video_momen_url', 'Link Video Momen Kami (YouTube/TikTok/IG Reels/Vimeo/mp4) — atur tampilan di tab Tampilan Undangan > Video & Galeri', 'text'],
                 ['musik_url', 'URL Musik (mp3 langsung, bukan link halaman). Aktif/nonaktif musik: tab Tampilan Undangan > Fitur', 'text']
             ]},
             /* ===== REVISI: grup Wedding Album ===== */
@@ -3335,11 +3653,13 @@
                 bukti: 'Bukti Transfer',
                 template: 'Template Pesan',
                 tema: 'Tampilan Undangan',
+                video: 'Video & Galeri',
                 meta: 'Atur Metadata',
                 akun: 'Akun'
             };
             $('pageTitle').textContent = titles[section] || 'Dashboard';
             if (section === 'meta') renderMetaForm();
+            if (section === 'video') renderVideoGaleriTab();
             closeSidebar();
         }
 
@@ -3453,7 +3773,7 @@
             closeSidebar();
         });
 
-        const sections = ['dashboard', 'mempelai', 'guests', 'send', 'bukti', 'template', 'tema', 'meta', 'akun'];
+        const sections = ['dashboard', 'mempelai', 'guests', 'send', 'bukti', 'template', 'tema', 'video', 'meta', 'akun'];
         const sectionEls = {};
         sections.forEach(s => sectionEls[s] = $(`section-${s}`));
 
@@ -3510,6 +3830,7 @@
             renderTemplateEditor();
             wireTemaEvents();
             renderTemaTab();
+            wireVideoGaleriEvents();
             wireGuestCrud();
             renderMempelaiForm();
             wireMempelaiForm();
