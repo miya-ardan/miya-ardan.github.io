@@ -373,10 +373,7 @@
     border:2px solid var(--gold-ink); background:var(--gold-ink); color:var(--surface); font:inherit; font-size:.85rem; letter-spacing:.02em;
   }
   .sv-play:focus-visible, .sv-mute:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-  .sv-mute{
-    width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1rem; line-height:1;
-    border:2px solid var(--gold-ink); background:transparent; color:var(--gold-ink);
-  }
+  .sv-mute{ flex:0 0 auto; }
   .sv-hint{ width:100%; text-align:center; font-size:.74rem; opacity:.7; }
 
   /* ============ GIFT ============ */
@@ -1918,7 +1915,7 @@ function buildSectionVideoEl(rawUrl, s){
     const playBtn = document.createElement('button');
     playBtn.type = 'button'; playBtn.className = 'sv-play';
     const muteBtn = document.createElement('button');
-    muteBtn.type = 'button'; muteBtn.className = 'sv-mute';
+    muteBtn.type = 'button'; muteBtn.className = 'fab sv-mute';
     const hint = document.createElement('div');
     hint.className = 'sv-hint';
     bar.appendChild(playBtn);
@@ -1929,9 +1926,11 @@ function buildSectionVideoEl(rawUrl, s){
       if(ctl.controllable){
         playBtn.innerHTML = ctl.playing ? '⏸ Jeda Video' : '▶ Putar Video';
         playBtn.setAttribute('aria-pressed', ctl.playing ? 'true' : 'false');
-        muteBtn.textContent = ctl.muted ? '🔇' : '🔊';
+        muteBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>' + (ctl.muted ? '<line x1="3" y1="3" x2="21" y2="21"></line>' : '') + '</svg>';
+        muteBtn.title = ctl.muted ? 'Nyalakan suara video' : 'Matikan suara video';
+        muteBtn.setAttribute('aria-pressed', ctl.muted ? 'false' : 'true');
         muteBtn.setAttribute('aria-label', ctl.muted ? 'Nyalakan suara video' : 'Matikan suara video');
-        hint.textContent = ctl.playing && ctl.muted ? 'Video berjalan tanpa suara — ketuk 🔇 untuk menyalakan suara.'
+        hint.textContent = ctl.playing && ctl.muted ? 'Video berjalan tanpa suara — ketuk tombol suara untuk menyalakannya.'
                           : ctl.playing ? 'Musik latar dikecilkan selama video diputar.' : 'Musik latar akan mengecil otomatis saat video diputar.';
       } else {
         playBtn.innerHTML = ctl.playing ? '🎵 Kembalikan Musik Latar' : '🎧 Kecilkan Musik Latar';
