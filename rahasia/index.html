@@ -900,6 +900,37 @@
         .page-nav-group .btn-sm:disabled{ opacity:0.4; cursor:not-allowed; }
         .page-info{ font-size:0.75rem; color:var(--muted); white-space:nowrap; }
 
+        /* ===== SECURITY / RBAC / IMPOR ===== */
+        .form-field select, .form-field textarea.sec-ta{
+            width:100%; padding:0.6rem 0.8rem; font-size:0.88rem; border:1px solid var(--border);
+            border-radius:8px; background:var(--bg); color:var(--text); box-sizing:border-box; font-family:inherit;
+        }
+        .sec-grid{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:1rem; align-items:start; }
+        @media (max-width:900px){ .sec-grid{ grid-template-columns:1fr; } }
+        .sec-hint{ font-size:0.78rem; color:var(--muted); margin:0.25rem 0 0; line-height:1.5; }
+        .lock-preview{ border:1px dashed var(--border); border-radius:14px; padding:1.4rem 1rem; text-align:center; background:var(--surface-2); }
+        .lock-preview .ico{ font-size:2rem; }
+        .lock-preview h4{ margin:0.5rem 0 0.4rem; font-size:1.05rem; color:var(--gold); }
+        .lock-preview p{ margin:0; font-size:0.82rem; color:var(--muted); line-height:1.6; }
+        .rbac-table td, .rbac-table th{ text-align:center; }
+        .rbac-table td:first-child, .rbac-table th:first-child{ text-align:left; }
+        .role-pill{ display:inline-block; font-size:0.68rem; padding:0.15rem 0.6rem; border-radius:999px; background:var(--surface-2); color:var(--muted); }
+        .role-pill.superadmin{ background:var(--gold); color:#fff; }
+        .role-pill.pengantin{ background:#d9a5b3; color:#4a1f2b; }
+        .dup-notice{
+            position:fixed; top:1rem; right:1rem; z-index:400; max-width:340px; display:none;
+            background:var(--surface); border:1px solid #d9a441; border-left:5px solid #d9a441; border-radius:12px;
+            padding:0.8rem 1rem; box-shadow:0 10px 30px rgba(0,0,0,0.22); font-size:0.82rem; line-height:1.5;
+        }
+        .dup-notice.show{ display:block; }
+        .dup-notice .row{ display:flex; gap:0.5rem; margin-top:0.6rem; flex-wrap:wrap; }
+        .imp-box{ max-width:640px !important; max-height:88vh; overflow-y:auto; }
+        .imp-sum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:0.5rem; margin:0.6rem 0; }
+        .imp-sum div{ background:var(--surface-2); border-radius:10px; padding:0.6rem; text-align:center; font-size:0.72rem; color:var(--muted); }
+        .imp-sum b{ display:block; font-size:1.3rem; color:var(--text); }
+        .imp-list{ font-size:0.78rem; max-height:180px; overflow:auto; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.6rem; margin:0.4rem 0; }
+        .imp-list div{ padding:0.15rem 0; border-bottom:1px dashed var(--border); }
+
         /* ===== MODAL TAMBAH/UBAH TAMU ===== */
         .modal-overlay{
             display:none; position:fixed; inset:0; background:rgba(20,16,10,0.55); z-index:200;
@@ -1055,6 +1086,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 Preview
             </a>
+            <a href="#" data-section="security">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                Security
+            </a>
             <a href="#" data-section="akun">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0112 0v1"/><path d="M18 8.5c1 .3 2 1.2 2 2.5 0 1.5-1.2 2.5-2.5 2.5M16 21v-1a5.5 5.5 0 00-1.5-3.8"/></svg>
                 Akun
@@ -1142,9 +1177,14 @@
                     <div class="action-buttons">
                         <span class="badge" id="guestCount">0 tamu</span>
                         <button class="btn-sm primary" id="addGuestBtn">➕ Tambah Tamu</button>
+                        <button class="btn-sm" id="dlTemplateBtn" title="File Excel kosong, hanya berisi judul kolom">⬇️ Template Kosong</button>
+                        <button class="btn-sm" id="dlDataBtn" title="Unduh data tamu saat ini untuk diedit lalu diunggah kembali">⬇️ Unduh Data</button>
+                        <button class="btn-sm gold-outline" id="ulExcelBtn" title="Unggah Excel untuk menambah / memperbarui tamu">⬆️ Unggah Excel</button>
+                        <input type="file" id="ulExcelInput" accept=".xlsx,.xls,.csv" style="display:none;">
                         <button class="btn-sm gold-outline refresh-btn" data-target="guests">🔄 Refresh</button>
                     </div>
                 </div>
+                <p class="sec-hint" style="margin:-0.4rem 0 0.8rem;">💡 <b>Tambah banyak tamu sekaligus:</b> unduh <i>Template Kosong</i>, isi nama, jenis, dan nomor HP, lalu unggah — tamu baru otomatis ditambahkan di bawah data yang ada. Untuk mengubah data, unduh <i>Data</i>, edit barisnya (atau tambah baris baru di bawah dengan <code>id_tamu</code> dikosongkan), lalu unggah — sistem menyinkronkan berdasarkan <code>id_tamu</code>.</p>
                 <div id="guestWarning" class="warning-banner" style="display:none;">
                     ⚠️ Menggunakan data contoh (mock). Data tidak diambil dari sheet. Periksa endpoint API.
                 </div>
@@ -1164,11 +1204,12 @@
                                 <th>No HP</th>
                                 <th style="width:80px;">Status WA</th>
                                 <th style="width:100px;">Status Absen</th>
+                                <th style="width:90px;" title="Jumlah perangkat yang sudah membuka undangan (Kunci Undangan)">Perangkat</th>
                                 <th style="width:90px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="guestTableBody">
-                            <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Memuat data...</td></tr>
+                            <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:1.5rem;">Memuat data...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1627,11 +1668,95 @@
         </div>
 
         <!-- ===== SECTION: AKUN ===== -->
+        <!-- ===== SECTION: SECURITY ===== -->
+        <div id="section-security" class="section-content" style="display:none;">
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span>🔒 Kunci Undangan</span>
+                    <div class="action-buttons"><button class="btn-sm gold-outline refresh-btn" data-target="security">🔄 Refresh</button></div>
+                </div>
+                <p class="sec-hint" style="margin:0 0 0.9rem;">Satu undangan untuk satu tamu. Saat aktif, tautan pribadi hanya bisa dibuka di perangkat tamu yang <b>pertama kali</b> membukanya. Jika tautan diteruskan ke WhatsApp lain atau grup, orang lain akan melihat layar “undangan bukan untuk Anda”.</p>
+                <div class="sec-grid">
+                    <div>
+                        <div class="form-field"><label class="section-toggle-item"><input type="checkbox" id="sec-lock_aktif"><span>Aktifkan Kunci Undangan</span></label></div>
+                        <div class="form-field">
+                            <label for="sec-lock_maks_perangkat">Jumlah perangkat per tamu</label>
+                            <select id="sec-lock_maks_perangkat">
+                                <option value="1">1 perangkat (paling ketat)</option>
+                                <option value="2">2 perangkat (disarankan)</option>
+                                <option value="3">3 perangkat</option>
+                                <option value="5">5 perangkat (longgar)</option>
+                            </select>
+                            <p class="sec-hint">Disarankan 2: tamu sering membuka tautan dari WhatsApp lalu dari Chrome/Safari, dan keduanya dihitung sebagai perangkat berbeda.</p>
+                        </div>
+                        <div class="form-field"><label class="section-toggle-item"><input type="checkbox" id="sec-lock_blokir_tanpa_id"><span>Blokir tautan tanpa kode tamu (mis. hanya <code>?to=Nama</code>)</span></label>
+                            <p class="sec-hint">Aktifkan hanya bila semua tamu sudah memakai tautan dengan kode <code>&amp;k=…</code>.</p></div>
+                        <div class="form-field"><label for="sec-lock_pesan_judul">Judul pesan blokir</label><input type="text" id="sec-lock_pesan_judul" maxlength="80"></div>
+                        <div class="form-field"><label for="sec-lock_pesan_isi">Isi pesan blokir</label><textarea class="sec-ta" id="sec-lock_pesan_isi" rows="4" maxlength="400"></textarea></div>
+                        <div class="form-field"><label for="sec-lock_kontak_wa">WhatsApp mempelai (opsional, muncul sebagai tombol “Hubungi Mempelai”)</label><input type="text" id="sec-lock_kontak_wa" placeholder="08123456789"></div>
+                        <div class="actions">
+                            <button class="btn-sm primary" id="saveLockBtn">💾 Simpan Kunci Undangan</button>
+                            <button class="btn-sm danger" id="resetAllLocksBtn" title="Hapus semua catatan perangkat. Semua tamu bisa 'mengklaim' ulang tautannya.">♻️ Reset Semua Kunci</button>
+                            <span class="msg" id="lockMsg" style="font-size:0.8rem;"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="lock-preview" aria-live="polite">
+                            <div class="ico" aria-hidden="true">🔒</div>
+                            <h4 id="lockPrevTitle">—</h4>
+                            <p id="lockPrevText">—</p>
+                        </div>
+                        <p class="sec-hint" style="margin-top:0.6rem;">Pratinjau pesan yang dilihat orang lain. <b>Catatan jujur:</b> kunci ini mengenali <i>perangkat</i>, bukan orang. Bila tamu sah terblokir (ganti HP, bersihkan data browser), buka <b>Daftar Tamu</b> lalu tekan ♻️ pada kolom Perangkat untuk mengatur ulang tamu tersebut.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-top:0.5rem;">
+                <div class="panel-title"><span>🛡️ Peran &amp; Hak Akses (RBAC)</span></div>
+                <p class="sec-hint" style="margin:0 0 0.8rem;"><b>Super Admin</b> punya akses penuh dan satu-satunya yang boleh membuka menu Security &amp; Akun. Atur menu apa saja yang boleh dibuka oleh <b>Pengantin</b> dan <b>User Biasa</b>. Peran tiap akun diatur di menu Akun.</p>
+                <div class="table-wrap">
+                    <table class="rbac-table">
+                        <thead><tr><th>Menu</th><th>Super Admin</th><th>Pengantin</th><th>User Biasa</th></tr></thead>
+                        <tbody id="rbacBody"></tbody>
+                    </table>
+                </div>
+                <div class="actions" style="margin-top:0.8rem;">
+                    <button class="btn-sm primary" id="saveRbacBtn">💾 Simpan Hak Akses</button>
+                    <span class="msg" id="rbacMsg" style="font-size:0.8rem;"></span>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-top:0.5rem;">
+                <div class="panel-title"><span>⚙️ Teknis</span></div>
+                <form id="secTeknisForm">
+                    <div class="form-field">
+                        <label for="sec-base_url">Base URL Situs Undangan</label>
+                        <input type="text" id="sec-base_url" placeholder="https://miya-ardan.github.io/">
+                        <p class="sec-hint">Wajib benar — dipakai untuk membuat semua tautan tamu. Mengubahnya tidak otomatis mengubah tautan lama di sheet.</p>
+                    </div>
+                    <button type="submit" class="btn-sm primary">💾 Simpan Teknis</button>
+                    <span class="msg" id="secTeknisMsg" style="font-size:0.8rem;margin-left:0.6rem;"></span>
+                </form>
+            </div>
+
+            <div class="panel" style="margin-top:0.5rem;">
+                <div class="panel-title"><span>🦶 Footer</span></div>
+                <form id="secFooterForm">
+                    <div class="form-field"><label for="sec-footer_dev_nama">Nama Developer (“Build with ♥ …”)</label><input type="text" id="sec-footer_dev_nama"><p class="sec-hint">Kosong = memakai teks bawaan.</p></div>
+                    <div class="form-field"><label for="sec-footer_instagram_url">Instagram Developer (username atau tautan)</label><input type="text" id="sec-footer_instagram_url"><p class="sec-hint">Kosong = tidak ditampilkan.</p></div>
+                    <div class="form-field"><label for="sec-footer_musik_url">Tautan Kredit Musik</label><input type="text" id="sec-footer_musik_url"><p class="sec-hint">Kosong = tidak ditampilkan.</p></div>
+                    <button type="submit" class="btn-sm primary">💾 Simpan Footer</button>
+                    <span class="msg" id="secFooterMsg" style="font-size:0.8rem;margin-left:0.6rem;"></span>
+                </form>
+            </div>
+        </div>
+
         <div id="section-akun" class="section-content" style="display:none;">
 
             <div class="panel">
                 <div class="panel-title"><span>🔑 Ganti Password Saya</span></div>
-                <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.8rem;">Masuk sebagai <strong id="akunMeLabel">—</strong>. Masukkan password lama untuk verifikasi sebelum mengganti.</p>
+                <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.8rem;">Masuk sebagai <strong id="akunMeLabel">—</strong> (<span id="akunMeRole">—</span>). Masukkan password lama untuk verifikasi sebelum mengganti.</p>
                 <form id="changePasswordForm">
                     <div class="form-field">
                         <label for="cpOld">Password Lama</label>
@@ -1639,11 +1764,11 @@
                     </div>
                     <div class="form-field">
                         <label for="cpNew">Password Baru</label>
-                        <input type="password" id="cpNew" required minlength="4" autocomplete="new-password">
+                        <input type="password" id="cpNew" required minlength="6" autocomplete="new-password">
                     </div>
                     <div class="form-field">
                         <label for="cpConfirm">Ulangi Password Baru</label>
-                        <input type="password" id="cpConfirm" required minlength="4" autocomplete="new-password">
+                        <input type="password" id="cpConfirm" required minlength="6" autocomplete="new-password">
                     </div>
                     <button type="submit" class="btn-sm primary">Ganti Password</button>
                     <span class="msg" id="cpMsg" style="font-size:0.8rem;margin-left:0.6rem;"></span>
@@ -1658,10 +1783,10 @@
                         <button class="btn-sm gold-outline refresh-btn" data-target="akun">🔄 Refresh</button>
                     </div>
                 </div>
-                <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.8rem;">Semua akun ini bisa membuka dashboard ini. Password akun lain tidak ditampilkan — Anda hanya bisa mengatur ulang (reset) dengan password baru.</p>
+                <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.8rem;">Setiap akun punya peran yang menentukan menu yang bisa dibuka. Password disimpan terenkripsi (hash) dan tidak pernah ditampilkan — Anda hanya bisa mengatur ulang dengan password baru.</p>
                 <table>
-                    <thead><tr><th>Username</th><th style="width:170px;">Aksi</th></tr></thead>
-                    <tbody id="accountsTableBody"><tr><td colspan="2" style="text-align:center;color:var(--muted);padding:1.2rem;">Memuat...</td></tr></tbody>
+                    <thead><tr><th>Username</th><th style="width:150px;">Peran</th><th style="width:170px;">Aksi</th></tr></thead>
+                    <tbody id="accountsTableBody"><tr><td colspan="3" style="text-align:center;color:var(--muted);padding:1.2rem;">Memuat...</td></tr></tbody>
                 </table>
             </div>
 
@@ -1680,8 +1805,16 @@
                         <input type="text" id="accFormUser" required autocomplete="off">
                     </div>
                     <div class="form-field">
-                        <label for="accFormPass">Password (minimal 4 karakter)</label>
-                        <input type="password" id="accFormPass" required minlength="4" autocomplete="new-password">
+                        <label for="accFormPass">Password (minimal 6 karakter)</label>
+                        <input type="password" id="accFormPass" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <div class="form-field">
+                        <label for="accFormRole">Peran</label>
+                        <select id="accFormRole">
+                            <option value="user">User Biasa</option>
+                            <option value="pengantin">Pengantin</option>
+                            <option value="superadmin">Super Admin</option>
+                        </select>
                     </div>
                     <div class="modal-actions">
                         <button type="submit" class="btn-sm primary">Tambah</button>
@@ -1702,8 +1835,8 @@
                 <form id="resetPassForm">
                     <input type="hidden" id="resetPassUsername">
                     <div class="form-field">
-                        <label for="resetPassNew">Password Baru (minimal 4 karakter)</label>
-                        <input type="password" id="resetPassNew" required minlength="4" autocomplete="new-password">
+                        <label for="resetPassNew">Password Baru (minimal 6 karakter)</label>
+                        <input type="password" id="resetPassNew" required minlength="6" autocomplete="new-password">
                     </div>
                     <div class="modal-actions">
                         <button type="submit" class="btn-sm primary">Simpan</button>
@@ -1711,6 +1844,42 @@
                     </div>
                     <p class="msg" id="resetPassMsg" style="font-size:0.8rem;margin-top:0.5rem;"></p>
                 </form>
+            </div>
+        </div>
+
+        <!-- ===== NOTIFIKASI DUPLIKAT (kanan atas) ===== -->
+        <div class="dup-notice" id="dupNotice" role="status" aria-live="polite">
+            <div id="dupNoticeText">—</div>
+            <div class="row">
+                <button type="button" class="btn-sm primary" id="dupNoticeCheck">Cek data duplikat</button>
+                <button type="button" class="btn-sm" id="dupNoticeClose">Tutup</button>
+            </div>
+        </div>
+
+        <!-- ===== MODAL: CEK DUPLIKAT ===== -->
+        <div class="modal-overlay" id="dupModalOverlay">
+            <div class="modal-box imp-box">
+                <div class="modal-header"><span>Cek Data Duplikat</span><button type="button" class="modal-close" id="dupModalClose">&times;</button></div>
+                <p class="sec-hint" id="dupModalIntro">—</p>
+                <div id="dupModalBody"></div>
+                <div class="modal-actions"><button type="button" class="btn-sm primary" id="dupModalOk">Mengerti</button></div>
+            </div>
+        </div>
+
+        <!-- ===== MODAL: PRATINJAU IMPOR EXCEL ===== -->
+        <div class="modal-overlay" id="impModalOverlay">
+            <div class="modal-box imp-box">
+                <div class="modal-header"><span>Pratinjau Unggahan Excel</span><button type="button" class="modal-close" id="impModalClose">&times;</button></div>
+                <div class="imp-sum" id="impSummary"></div>
+                <div id="impDetail"></div>
+                <div class="form-field" id="impSkipDupWrap" style="display:none;margin-top:0.6rem;">
+                    <label class="section-toggle-item"><input type="checkbox" id="impSkipDup" checked><span>Lewati baris baru yang duplikat (nama &amp; nomor sama)</span></label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-sm primary" id="impApplyBtn">Terapkan</button>
+                    <button type="button" class="btn-sm" id="impCancelBtn">Batal</button>
+                </div>
+                <p class="msg" id="impMsg" style="font-size:0.8rem;margin-top:0.5rem;"></p>
             </div>
         </div>
 
@@ -1736,15 +1905,31 @@
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>window.XLSX || document.write('<script src="assets/js/xlsx.full.min.js"><\/script>');</script>
     <script>
         // ========================================================================
         //  SESI LOGIN
         // ========================================================================
         const TOKEN_KEY = 'undangan_admin_token';
         const USERNAME_KEY = 'undangan_admin_username';
+        const ROLE_KEY = 'undangan_admin_role';
+        const PERMS_KEY = 'undangan_admin_perms';
+        const ALL_PERMS = ['dashboard','mempelai','guests','send','bukti','template','tema','video','meta','preview','akun','security'];
+        const ROLE_LABEL = { superadmin: 'Super Admin', pengantin: 'Pengantin', user: 'User Biasa' };
+        function getRole() { return localStorage.getItem(ROLE_KEY) || ''; }
+        function getPerms() {
+            if (getRole() === 'superadmin') return ALL_PERMS.slice();
+            try { return JSON.parse(localStorage.getItem(PERMS_KEY) || '[]'); } catch (_) { return []; }
+        }
+        function can(p) { return getPerms().indexOf(p) !== -1; }
+        function storeRole(role, perms) {
+            localStorage.setItem(ROLE_KEY, role || 'user');
+            localStorage.setItem(PERMS_KEY, JSON.stringify(perms || []));
+        }
         const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
         const setToken = (t) => localStorage.setItem(TOKEN_KEY, t);
-        const clearToken = () => { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USERNAME_KEY); };
+        const clearToken = () => { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USERNAME_KEY); localStorage.removeItem(ROLE_KEY); localStorage.removeItem(PERMS_KEY); };
 
         function handleSessionError(message) {
             if (!message) return false;
@@ -1799,6 +1984,8 @@
                     setToken(res.token);
                     myUsername = res.username || user;
                     localStorage.setItem(USERNAME_KEY, myUsername);
+                    storeRole(res.role, res.perms);
+                    window._dashboardInited = false;
                     checkLogin();
                     if (typeof refreshAll === 'function') refreshAll();
                 } else {
@@ -1868,6 +2055,8 @@
 
         let configData = { ...FALLBACK_CONFIG };
         let allGuests = [];
+        let kunciCounts = {};
+        let lockAktif = false;
         let confirmations = [];
         let usingMockData = false;
 
@@ -2615,6 +2804,7 @@
             try {
                 const res = await apiGet('guests', { token: getToken() });
                 if (handleSessionError(res.error)) return;
+                if (res.ok) { kunciCounts = res.kunci || {}; lockAktif = !!res.lock_aktif; }
                 if (res.ok && Array.isArray(res.data) && res.data.length > 0) {
                     allGuests = res.data.map(g => ({
                         ...g,
@@ -2879,7 +3069,7 @@
 
             if (list.length === 0) {
                 tbody.innerHTML =
-                    `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Tidak ada tamu.</td></tr>`;
+                    `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:1.5rem;">Tidak ada tamu.</td></tr>`;
                 $('guestPagination').innerHTML = '';
                 return;
             }
@@ -2896,6 +3086,7 @@
                 <td>${escapeHtml(g.nomor_hp)}</td>
                 <td><span class="status-badge ${status}">${statusLabel}</span></td>
                 <td><span class="status-badge ${presensiBadgeClass(absen)}">${presensiLabel(absen)}</span></td>
+                <td>${lockCell(g)}</td>
                 <td>
                   <button type="button" class="btn-sm edit-guest-btn" data-row="${g._row}" title="Ubah">✏️</button>
                   <button type="button" class="btn-sm danger delete-guest-btn" data-row="${g._row}" data-nama="${escapeHtml(g.nama_tamu)}" title="Hapus">🗑️</button>
@@ -2904,12 +3095,32 @@
             }).join('');
             renderPaginationBar('guestPagination', guestPager, totalPages, () => renderGuestList(filter, search));
 
+            qsa('.reset-lock-btn', tbody).forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    if (!await showConfirm(`Atur ulang kunci untuk "${btn.dataset.nama}"? Perangkat yang tercatat dihapus, jadi tautannya bisa dibuka lagi di perangkat baru.`)) return;
+                    try {
+                        const res = await apiPost({ action: 'reset_lock', token: getToken(), id_tamu: btn.dataset.id });
+                        if (handleSessionError(res.error)) return;
+                        if (!res.ok) throw new Error(res.error || 'Gagal.');
+                        delete kunciCounts[btn.dataset.id];
+                        renderGuestList(filter, search);
+                        showToast('Kunci tamu diatur ulang.', 'success');
+                    } catch (err) { showToast('Gagal: ' + err.message, 'error'); }
+                });
+            });
             qsa('.edit-guest-btn', tbody).forEach(btn => {
                 btn.addEventListener('click', () => openGuestModal(parseInt(btn.dataset.row, 10)));
             });
             qsa('.delete-guest-btn', tbody).forEach(btn => {
                 btn.addEventListener('click', () => deleteGuest(parseInt(btn.dataset.row, 10), btn.dataset.nama));
             });
+        }
+
+        function lockCell(g) {
+            const n = kunciCounts[g.id_tamu] || 0;
+            if (!lockAktif && !n) return '<span style="color:var(--muted)">—</span>';
+            if (!n) return '<span style="color:var(--muted)" title="Belum dibuka">0</span>';
+            return `<span title="${n} perangkat sudah membuka undangan ini">🔒 ${n}</span> <button type="button" class="btn-sm reset-lock-btn" data-id="${escapeHtml(g.id_tamu)}" data-nama="${escapeHtml(g.nama_tamu)}" title="Atur ulang kunci tamu ini">♻️</button>`;
         }
 
         function renderSendList(filter = 'all', search = '') {
@@ -3262,6 +3473,11 @@
                 ['ngunduh_dress_code_foto_url', 'URL Foto Busana Ngunduh Mantu (pisahkan koma, opsional)', 'textarea'],
                 ['ngunduh_dress_code', 'Dress Code Ngunduh Mantu (teks deskripsi)', 'text']
             ]},
+            { title: '🤝 Terima Tamu', fields: [
+                ['terima_tamu_aktif', 'Tampilkan blok Terima Tamu (di atas Ngunduh Mantu)', 'toggle0'],
+                ['terima_tamu_tanggal', 'Tanggal Terima Tamu — bila lebih dari satu, pisahkan dengan titik koma (;). Contoh: Senin, 9 Januari 2027; Selasa, 10 Januari 2027', 'text'],
+                ['terima_tamu_waktu', 'Waktu Terima Tamu (mis. 10.00 - 21.00 WIB)', 'text']
+            ]},
             { title: '🎊 Acara Ngunduh Mantu', fields: [
                 ['ngunduh_tanggal_tampil', 'Tanggal Tampil (teks, mis. Minggu, 22 November 2026)', 'text'],
                 ['waktu_ngunduh_mantu', 'Waktu Ngunduh Mantu', 'text'],
@@ -3325,14 +3541,6 @@
                 ['gift_alamat', 'Alamat Kirim Hadiah', 'textarea'],
                 ['bukti_tf_enabled', '🧾 Tampilkan form upload bukti transfer / resi kado di undangan (di bawah alamat kirim kado)', 'toggle0'],
                 ['bukti_tf_drive_link', 'Link folder Google Drive tujuan bukti TF (kosongkan = dibuat otomatis bernama "Bukti Transfer Undangan")', 'text']
-            ]},
-            { title: '🦶 Footer', fields: [
-                ['footer_dev_nama', 'Nama Developer ("Build with ♥ ...") — kosong = teks bawaan', 'text'],
-                ['footer_instagram_url', 'Instagram Developer (username atau link) — kosong = tidak tampil', 'text'],
-                ['footer_musik_url', 'Link Kredit Musik — kosong = tidak tampil', 'text']
-            ]},
-            { title: '⚙️ Teknis', fields: [
-                ['base_url', 'Base URL Situs Undangan (WAJIB benar, dipakai membuat semua link tamu)', 'text']
             ]}
         ];
 
@@ -3440,19 +3648,33 @@
             const tbody = $('accountsTableBody');
             if (!tbody) return;
             $('akunMeLabel').textContent = myUsername || '—';
+            $('akunMeRole').textContent = ROLE_LABEL[getRole()] || '—';
             if (accountsCache.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:var(--muted);padding:1.2rem;">Belum ada akun.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:1.2rem;">Belum ada akun.</td></tr>';
                 return;
             }
             tbody.innerHTML = accountsCache.map(a => `
                 <tr>
                     <td>${escapeHtml(a.username)}${a.username === myUsername ? ' <span class="badge">Anda</span>' : ''}</td>
+                    <td><select class="role-select" data-user="${escapeHtml(a.username)}" ${a.username === myUsername ? 'disabled title="Peran akun yang sedang dipakai tidak bisa diubah sendiri"' : ''}>
+                        ${['user','pengantin','superadmin'].map(r => `<option value="${r}" ${a.role === r ? 'selected' : ''}>${ROLE_LABEL[r]}</option>`).join('')}
+                    </select></td>
                     <td>
                         <button type="button" class="btn-sm reset-pass-btn" data-user="${escapeHtml(a.username)}">🔑 Reset</button>
                         <button type="button" class="btn-sm danger delete-account-btn" data-user="${escapeHtml(a.username)}">🗑️</button>
                     </td>
                 </tr>`).join('');
 
+            qsa('.role-select', tbody).forEach(sel => {
+                sel.addEventListener('change', async () => {
+                    try {
+                        const res = await apiPost({ action: 'set_account_role', token: getToken(), username: sel.dataset.user, role: sel.value });
+                        if (handleSessionError(res.error)) return;
+                        if (!res.ok) throw new Error(res.error || 'Gagal mengubah peran.');
+                        showToast(`Peran "${sel.dataset.user}" kini ${ROLE_LABEL[sel.value]}.`, 'success');
+                    } catch (err) { showToast('Gagal: ' + err.message, 'error'); await fetchAccounts(); renderAccountsList(); }
+                });
+            });
             qsa('.reset-pass-btn', tbody).forEach(btn => {
                 btn.addEventListener('click', () => {
                     $('resetPassUsername').value = btn.dataset.user;
@@ -3515,6 +3737,7 @@
             $('addAccountBtn').addEventListener('click', () => {
                 $('accFormUser').value = '';
                 $('accFormPass').value = '';
+                $('accFormRole').value = 'user';
                 $('accountFormMsg').textContent = '';
                 $('accountModalOverlay').classList.add('open');
             });
@@ -3527,11 +3750,12 @@
                 e.preventDefault();
                 const username = $('accFormUser').value.trim();
                 const password = $('accFormPass').value;
+                const role = $('accFormRole').value;
                 const msg = $('accountFormMsg');
                 msg.textContent = 'Menyimpan…';
                 msg.style.color = 'var(--muted)';
                 try {
-                    const res = await apiPost({ action: 'add_account', token: getToken(), username, password });
+                    const res = await apiPost({ action: 'add_account', token: getToken(), username, password, role });
                     if (handleSessionError(res.error)) return;
                     if (!res.ok) throw new Error(res.error || 'Gagal menambah akun.');
                     $('accountModalOverlay').classList.remove('open');
@@ -3567,6 +3791,309 @@
                     msg.style.color = 'var(--danger,#c65b5b)';
                 }
             });
+        }
+
+
+        // ========================================================================
+        //  ROLE-AWARE UI
+        // ========================================================================
+        function applyRoleUI() {
+            qsa('.sidebar nav a[data-section]').forEach(a => {
+                a.style.display = can(a.dataset.section) || a.dataset.section === 'dashboard' ? '' : 'none';
+            });
+            const prev = $('navPreview');
+            if (prev) prev.style.display = can('preview') ? '' : 'none';
+        }
+
+        // ========================================================================
+        //  SECURITY (Kunci Undangan, RBAC, Teknis, Footer)
+        // ========================================================================
+        let securityState = null;
+        const RBAC_LABELS = {
+            dashboard: 'Dashboard', mempelai: 'Data Mempelai', guests: 'Daftar Tamu', send: 'Kirim WA', bukti: 'Bukti Transfer',
+            template: 'Template Pesan', tema: 'Tampilan Undangan', video: 'Video & Galeri', meta: 'Atur Metadata', preview: 'Preview',
+            akun: 'Akun', security: 'Security'
+        };
+
+        async function loadSecurityTab() {
+            if (!can('security')) return;
+            try {
+                const res = await apiGet('get_security', { token: getToken() });
+                if (handleSessionError(res.error)) return;
+                if (!res.ok) throw new Error(res.error || 'Gagal memuat pengaturan.');
+                securityState = res.data;
+                renderSecurityTab();
+            } catch (err) { showToast('Gagal memuat Security: ' + err.message, 'error'); }
+        }
+
+        function updateLockPreview() {
+            $('lockPrevTitle').textContent = $('sec-lock_pesan_judul').value.trim() || 'Undangan ini bukan untuk Anda';
+            $('lockPrevText').textContent = $('sec-lock_pesan_isi').value.trim() || '—';
+        }
+
+        function renderSecurityTab() {
+            const d = securityState || {};
+            $('sec-lock_aktif').checked = String(d.lock_aktif).toLowerCase() === 'on';
+            $('sec-lock_blokir_tanpa_id').checked = String(d.lock_blokir_tanpa_id).toLowerCase() === 'on';
+            const maks = String(d.lock_maks_perangkat || '2');
+            const sel = $('sec-lock_maks_perangkat');
+            if (![...sel.options].some(o => o.value === maks)) sel.add(new Option(maks + ' perangkat', maks));
+            sel.value = maks;
+            ['lock_pesan_judul', 'lock_pesan_isi', 'lock_kontak_wa', 'base_url', 'footer_dev_nama', 'footer_instagram_url', 'footer_musik_url']
+                .forEach(k => { $('sec-' + k).value = d[k] === undefined || d[k] === null ? '' : d[k]; });
+            updateLockPreview();
+
+            const pu = String(d.rbac_user || '').split(',').map(x => x.trim());
+            const pp = String(d.rbac_pengantin || '').split(',').map(x => x.trim());
+            $('rbacBody').innerHTML = ALL_PERMS.map(p => {
+                const superOnly = p === 'akun' || p === 'security';
+                return `<tr><td>${RBAC_LABELS[p]}${superOnly ? ' <span class="role-pill">khusus Super Admin</span>' : ''}</td>
+                    <td><input type="checkbox" checked disabled aria-label="Super Admin ${RBAC_LABELS[p]}"></td>
+                    <td><input type="checkbox" data-rbac="pengantin" value="${p}" ${pp.includes(p) && !superOnly ? 'checked' : ''} ${superOnly ? 'disabled' : ''}></td>
+                    <td><input type="checkbox" data-rbac="user" value="${p}" ${pu.includes(p) && !superOnly ? 'checked' : ''} ${superOnly ? 'disabled' : ''}></td></tr>`;
+            }).join('');
+        }
+
+        async function saveSecurityFields(fields, msgEl, okText) {
+            msgEl.textContent = 'Menyimpan…'; msgEl.style.color = 'var(--muted)';
+            try {
+                const res = await apiPost({ action: 'save_security', token: getToken(), fields });
+                if (handleSessionError(res.error)) return false;
+                if (!res.ok) throw new Error(res.error || 'Gagal menyimpan.');
+                msgEl.textContent = '✅ ' + okText; msgEl.style.color = '#3f9a58';
+                Object.assign(securityState || {}, fields);
+                return true;
+            } catch (err) {
+                msgEl.textContent = '❌ ' + err.message; msgEl.style.color = 'var(--danger,#c65b5b)';
+                return false;
+            }
+        }
+
+        function wireSecurityTab() {
+            ['sec-lock_pesan_judul', 'sec-lock_pesan_isi'].forEach(id => $(id).addEventListener('input', updateLockPreview));
+
+            $('saveLockBtn').addEventListener('click', () => saveSecurityFields({
+                lock_aktif: $('sec-lock_aktif').checked ? 'on' : 'off',
+                lock_maks_perangkat: $('sec-lock_maks_perangkat').value,
+                lock_blokir_tanpa_id: $('sec-lock_blokir_tanpa_id').checked ? 'on' : 'off',
+                lock_pesan_judul: $('sec-lock_pesan_judul').value.trim(),
+                lock_pesan_isi: $('sec-lock_pesan_isi').value.trim(),
+                lock_kontak_wa: $('sec-lock_kontak_wa').value.trim()
+            }, $('lockMsg'), 'Tersimpan. Kunci berlaku langsung untuk tamu yang membuka undangan setelah ini.'));
+
+            $('resetAllLocksBtn').addEventListener('click', async () => {
+                if (!await showConfirm('Reset SEMUA kunci? Catatan perangkat semua tamu dihapus; siapa pun yang membuka tautan berikutnya akan menjadi pemilik tautan itu. Gunakan hanya bila perlu.', { title: 'Reset semua kunci', okLabel: 'Reset', type: 'confirm' })) return;
+                try {
+                    const res = await apiPost({ action: 'reset_all_locks', token: getToken() });
+                    if (handleSessionError(res.error)) return;
+                    if (!res.ok) throw new Error(res.error || 'Gagal.');
+                    kunciCounts = {};
+                    showToast('Semua kunci diatur ulang.', 'success');
+                } catch (err) { showToast('Gagal: ' + err.message, 'error'); }
+            });
+
+            $('saveRbacBtn').addEventListener('click', async () => {
+                const matrix = { user: [], pengantin: [] };
+                qsa('#rbacBody [data-rbac]').forEach(c => { if (c.checked) matrix[c.dataset.rbac].push(c.value); });
+                const msg = $('rbacMsg'); msg.textContent = 'Menyimpan…'; msg.style.color = 'var(--muted)';
+                try {
+                    const res = await apiPost({ action: 'save_rbac', token: getToken(), matrix });
+                    if (handleSessionError(res.error)) return;
+                    if (!res.ok) throw new Error(res.error || 'Gagal.');
+                    msg.textContent = '✅ Hak akses tersimpan. Berlaku saat akun terkait login berikutnya.'; msg.style.color = '#3f9a58';
+                } catch (err) { msg.textContent = '❌ ' + err.message; msg.style.color = 'var(--danger,#c65b5b)'; }
+            });
+
+            $('secTeknisForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const v = $('sec-base_url').value.trim();
+                if (v && !/^https?:\/\//i.test(v)) { $('secTeknisMsg').textContent = '❌ Base URL harus diawali http:// atau https://'; $('secTeknisMsg').style.color = 'var(--danger,#c65b5b)'; return; }
+                if (await saveSecurityFields({ base_url: v }, $('secTeknisMsg'), 'Teknis tersimpan.')) configData.base_url = v;
+            });
+            $('secFooterForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await saveSecurityFields({
+                    footer_dev_nama: $('sec-footer_dev_nama').value.trim(),
+                    footer_instagram_url: $('sec-footer_instagram_url').value.trim(),
+                    footer_musik_url: $('sec-footer_musik_url').value.trim()
+                }, $('secFooterMsg'), 'Footer tersimpan.');
+            });
+        }
+
+        // ========================================================================
+        //  EXCEL TAMU: template / unduh data / unggah + sinkron + cek duplikat
+        // ========================================================================
+        const XL_HEADERS = ['no', 'nama_tamu', 'jenis_tamu', 'nomor_hp', 'id_tamu', 'link_undangan', 'status_kirim'];
+        let importPlan = null;
+
+        function needXlsx() {
+            if (typeof XLSX === 'undefined') { showToast('Pustaka Excel belum termuat. Periksa koneksi internet lalu muat ulang halaman.', 'error'); return false; }
+            return true;
+        }
+        function normPhone(v) {
+            let d = String(v || '').replace(/\D/g, '');
+            if (d.startsWith('0')) d = '62' + d.slice(1);
+            return d;
+        }
+        function normName(v) { return String(v || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
+        function dupKey(nama, hp) { return normName(nama) + '|' + normPhone(hp); }
+        function parseBool(v) {
+            if (typeof v === 'boolean') return v;
+            return ['true', '1', 'ya', 'yes', 'sudah'].includes(String(v).trim().toLowerCase());
+        }
+
+        function writeWorkbook(rows, filename) {
+            const ws = XLSX.utils.aoa_to_sheet([XL_HEADERS].concat(rows));
+            ws['!cols'] = [{ wch: 5 }, { wch: 30 }, { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 60 }, { wch: 13 }];
+            // paksa kolom nomor_hp bertipe teks agar angka 0 di depan tidak hilang
+            for (let r = 1; r < rows.length + 1; r++) {
+                const c = ws[XLSX.utils.encode_cell({ r, c: 3 })];
+                if (c) { c.t = 's'; c.z = '@'; }
+            }
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'NamaTamuUndangan');
+            XLSX.writeFile(wb, filename);
+        }
+
+        function wireGuestExcel() {
+            $('dlTemplateBtn').addEventListener('click', () => {
+                if (!needXlsx()) return;
+                writeWorkbook([], 'Template-Daftar-Tamu.xlsx');
+                showToast('Template kosong diunduh. Isi nama_tamu, jenis_tamu, nomor_hp — kolom lain boleh dikosongkan.', 'success');
+            });
+            $('dlDataBtn').addEventListener('click', () => {
+                if (!needXlsx()) return;
+                if (!allGuests.length || usingMockData) { showToast('Belum ada data tamu untuk diunduh.', 'error'); return; }
+                const rows = allGuests.map((g, i) => [i + 1, g.nama_tamu || '', g.jenis_tamu || '', g.nomor_hp || '', g.id_tamu || '', g.link_undangan || '', g.status_kirim ? 'TRUE' : 'FALSE']);
+                writeWorkbook(rows, 'Data-Tamu-' + new Date().toISOString().slice(0, 10) + '.xlsx');
+                showToast(`${rows.length} tamu diunduh. Jangan ubah kolom id_tamu pada baris yang sudah ada.`, 'success');
+            });
+            $('ulExcelBtn').addEventListener('click', () => { if (needXlsx()) $('ulExcelInput').click(); });
+            $('ulExcelInput').addEventListener('change', async (e) => {
+                const file = e.target.files[0]; e.target.value = '';
+                if (!file) return;
+                try { await buildImportPlan(file); } catch (err) { showToast('Gagal membaca file: ' + err.message, 'error'); }
+            });
+
+            const closeImp = () => $('impModalOverlay').classList.remove('open');
+            $('impModalClose').addEventListener('click', closeImp);
+            $('impCancelBtn').addEventListener('click', closeImp);
+            $('impApplyBtn').addEventListener('click', applyImport);
+            $('dupNoticeClose').addEventListener('click', () => $('dupNotice').classList.remove('show'));
+            $('dupNoticeCheck').addEventListener('click', openDupModal);
+            $('dupModalClose').addEventListener('click', () => $('dupModalOverlay').classList.remove('open'));
+            $('dupModalOk').addEventListener('click', () => $('dupModalOverlay').classList.remove('open'));
+        }
+
+        async function buildImportPlan(file) {
+            const buf = await file.arrayBuffer();
+            const wb = XLSX.read(buf, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const raw = XLSX.utils.sheet_to_json(ws, { defval: '', raw: false });
+            if (!raw.length) { showToast('File kosong: tidak ada baris data di bawah judul kolom.', 'error'); return; }
+            const rows = raw.map(r => {
+                const o = {};
+                Object.keys(r).forEach(k => { o[String(k).trim().toLowerCase().replace(/\s+/g, '_')] = typeof r[k] === 'string' ? r[k].trim() : r[k]; });
+                return o;
+            });
+            if (!('nama_tamu' in rows[0])) { showToast('Kolom "nama_tamu" tidak ditemukan. Gunakan template dari tombol Template Kosong.', 'error'); return; }
+
+            const byId = {}; allGuests.forEach(g => { if (g.id_tamu) byId[String(g.id_tamu)] = g; });
+            const existingKeys = new Set(allGuests.map(g => dupKey(g.nama_tamu, g.nomor_hp)));
+            const plan = { creates: [], updates: [], same: 0, skipped: [], dupNew: [], dupGroups: [] };
+            const seenNew = new Map();
+
+            rows.forEach((r, i) => {
+                const line = i + 2;
+                const nama = String(r.nama_tamu || '').trim();
+                const id = String(r.id_tamu || '').trim();
+                const jenis = String(r.jenis_tamu || '').trim();
+                const hp = String(r.nomor_hp || '').trim();
+                if (!nama && !id && !hp && !jenis) return;               // baris kosong
+                if (!nama) { plan.skipped.push(`Baris ${line}: nama_tamu kosong`); return; }
+                const hasStatus = 'status_kirim' in r && String(r.status_kirim).trim() !== '';
+                if (id) {
+                    const g = byId[id];
+                    if (!g) { plan.skipped.push(`Baris ${line} (${nama}): id_tamu "${id}" tidak ada di sistem — hapus id-nya bila ini tamu baru`); return; }
+                    const st = hasStatus ? parseBool(r.status_kirim) : !!g.status_kirim;
+                    const changed = nama !== String(g.nama_tamu || '') || jenis !== String(g.jenis_tamu || '') || normPhone(hp) !== normPhone(g.nomor_hp) || hp !== String(g.nomor_hp || '') || st !== !!g.status_kirim;
+                    if (changed) plan.updates.push({ id_tamu: id, line, before: g, fields: { nama_tamu: nama, jenis_tamu: jenis, nomor_hp: hp, status_kirim: st } });
+                    else plan.same++;
+                    return;
+                }
+                const key = dupKey(nama, hp);
+                const item = { line, nama_tamu: nama, jenis_tamu: jenis, nomor_hp: hp, status_kirim: hasStatus ? parseBool(r.status_kirim) : false, dup: false };
+                if (existingKeys.has(key)) { item.dup = true; item.dupWith = 'sudah ada di Daftar Tamu'; }
+                else if (seenNew.has(key)) { item.dup = true; item.dupWith = `sama dengan baris ${seenNew.get(key)} di file ini`; }
+                else seenNew.set(key, line);
+                plan.creates.push(item);
+                if (item.dup) plan.dupNew.push(item);
+            });
+
+            importPlan = plan;
+            renderImportModal();
+            if (plan.dupNew.length) showDupNotice(`Ditemukan <b>${plan.dupNew.length}</b> baris baru dengan nama &amp; nomor yang sama dengan data lain.`);
+        }
+
+        function renderImportModal() {
+            const p = importPlan;
+            const dupCount = p.dupNew.length;
+            $('impSummary').innerHTML = `
+                <div><b>${p.creates.length}</b>baris baru</div>
+                <div><b>${p.updates.length}</b>baris diubah</div>
+                <div><b>${p.same}</b>tanpa perubahan</div>
+                <div><b>${dupCount}</b>duplikat</div>
+                <div><b>${p.skipped.length}</b>dilewati</div>`;
+            const parts = [];
+            if (p.updates.length) parts.push('<b>Diubah:</b><div class="imp-list">' + p.updates.slice(0, 50).map(u => `<div>Baris ${u.line}: ${escapeHtml(u.before.nama_tamu)} → ${escapeHtml(u.fields.nama_tamu)} · ${escapeHtml(u.fields.jenis_tamu || '-')} · ${escapeHtml(u.fields.nomor_hp || '-')}</div>`).join('') + (p.updates.length > 50 ? `<div>…dan ${p.updates.length - 50} lainnya</div>` : '') + '</div>');
+            if (p.creates.length) parts.push('<b>Baru:</b><div class="imp-list">' + p.creates.slice(0, 50).map(c => `<div>${c.dup ? '⚠️ ' : ''}Baris ${c.line}: ${escapeHtml(c.nama_tamu)} · ${escapeHtml(c.jenis_tamu || '-')} · ${escapeHtml(c.nomor_hp || '-')}${c.dup ? ' <i>(' + c.dupWith + ')</i>' : ''}</div>`).join('') + (p.creates.length > 50 ? `<div>…dan ${p.creates.length - 50} lainnya</div>` : '') + '</div>');
+            if (p.skipped.length) parts.push('<b>Dilewati:</b><div class="imp-list">' + p.skipped.slice(0, 50).map(x => `<div>${escapeHtml(x)}</div>`).join('') + '</div>');
+            if (!parts.length) parts.push('<p class="sec-hint">Tidak ada perubahan: semua baris sama dengan data yang ada.</p>');
+            $('impDetail').innerHTML = parts.join('');
+            $('impSkipDupWrap').style.display = dupCount ? '' : 'none';
+            $('impApplyBtn').disabled = !(p.creates.length || p.updates.length);
+            $('impMsg').textContent = '';
+            $('impModalOverlay').classList.add('open');
+        }
+
+        async function applyImport() {
+            const p = importPlan; if (!p) return;
+            const skipDup = $('impSkipDup').checked;
+            const creates = p.creates.filter(c => !(skipDup && c.dup)).map(c => ({ nama_tamu: c.nama_tamu, jenis_tamu: c.jenis_tamu, nomor_hp: c.nomor_hp, status_kirim: c.status_kirim }));
+            const updates = p.updates.map(u => ({ id_tamu: u.id_tamu, fields: u.fields }));
+            if (!creates.length && !updates.length) { $('impMsg').textContent = 'Tidak ada yang perlu diterapkan.'; return; }
+            const btn = $('impApplyBtn'); btn.disabled = true; $('impMsg').textContent = 'Menerapkan… mohon tunggu, jangan tutup halaman.';
+            try {
+                const res = await apiPost({ action: 'import_guests', token: getToken(), creates, updates });
+                if (handleSessionError(res.error)) return;
+                if (!res.ok) throw new Error(res.error || 'Gagal mengimpor.');
+                const r = res.result;
+                $('impModalOverlay').classList.remove('open');
+                showToast(`Selesai: ${r.created} tamu baru, ${r.updated} diperbarui${r.skipped ? ', ' + r.skipped + ' dilewati' : ''}.`, 'success');
+                importPlan = null;
+                await refreshAll();
+            } catch (err) {
+                $('impMsg').textContent = '❌ ' + err.message; $('impMsg').style.color = 'var(--danger,#c65b5b)';
+            } finally { btn.disabled = false; }
+        }
+
+        function showDupNotice(html) {
+            $('dupNoticeText').innerHTML = '⚠️ ' + html;
+            $('dupNotice').classList.add('show');
+        }
+
+        function openDupModal() {
+            const groups = {};
+            allGuests.forEach(g => { (groups[dupKey(g.nama_tamu, g.nomor_hp)] = groups[dupKey(g.nama_tamu, g.nomor_hp)] || []).push(g); });
+            const existing = Object.values(groups).filter(a => a.length > 1);
+            const newDup = importPlan ? importPlan.dupNew : [];
+            $('dupModalIntro').textContent = 'Duplikat = nama dan nomor HP sama. Tinjau dulu; hapus salah satunya dari Daftar Tamu bila memang dobel.';
+            let html = '';
+            if (newDup.length) html += '<b>Dari file yang baru diunggah:</b><div class="imp-list">' + newDup.map(c => `<div>Baris ${c.line}: ${escapeHtml(c.nama_tamu)} · ${escapeHtml(c.nomor_hp || '-')} <i>(${c.dupWith})</i></div>`).join('') + '</div>';
+            if (existing.length) html += '<b>Sudah ada di Daftar Tamu:</b><div class="imp-list">' + existing.map(a => `<div>${escapeHtml(a[0].nama_tamu)} · ${escapeHtml(a[0].nomor_hp || '-')} — ${a.length} baris (no. ${a.map(x => x.no || x._row - 1).join(', ')})</div>`).join('') + '</div>';
+            if (!html) html = '<p class="sec-hint">Tidak ada data duplikat. 👍</p>';
+            $('dupModalBody').innerHTML = html;
+            $('dupModalOverlay').classList.add('open');
         }
 
         function setupFilters() {
@@ -3609,7 +4136,7 @@
                 await fetchConfig();
                 await fetchGuests();
                 await fetchConfirmations();
-                await fetchBukti();
+                if (can('bukti')) await fetchBukti();
                 renderStats();
                 const guestFilter = getActiveFilter('guest');
                 const guestSearch = $('guestSearch').value;
@@ -3652,6 +4179,7 @@
         }
 
         function navigateTo(section) {
+            if (section !== 'dashboard' && !can(section)) { showToast('Menu ini tidak tersedia untuk peran Anda.', 'error'); section = 'dashboard'; }
             sections.forEach(s => {
                 sectionEls[s].style.display = s === section ? 'block' : 'none';
             });
@@ -3668,11 +4196,13 @@
                 tema: 'Tampilan Undangan',
                 video: 'Video & Galeri',
                 meta: 'Atur Metadata',
+                security: 'Security',
                 akun: 'Akun'
             };
             $('pageTitle').textContent = titles[section] || 'Dashboard';
             if (section === 'meta') renderMetaForm();
             if (section === 'video') renderVideoGaleriTab();
+            if (section === 'security') loadSecurityTab();
             closeSidebar();
         }
 
@@ -3786,7 +4316,7 @@
             closeSidebar();
         });
 
-        const sections = ['dashboard', 'mempelai', 'guests', 'send', 'bukti', 'template', 'tema', 'video', 'meta', 'akun'];
+        const sections = ['dashboard', 'mempelai', 'guests', 'send', 'bukti', 'template', 'tema', 'video', 'meta', 'security', 'akun'];
         const sectionEls = {};
         sections.forEach(s => sectionEls[s] = $(`section-${s}`));
 
@@ -3831,11 +4361,17 @@
 
         async function initDashboard() {
             myUsername = localStorage.getItem(USERNAME_KEY) || '';
+            try {
+                const me = await apiGet('me', { token: getToken() });
+                if (handleSessionError(me.error)) return;
+                if (me.ok) storeRole(me.role, me.perms);
+            } catch (_) { /* pakai peran tersimpan */ }
+            applyRoleUI();
             await fetchConfig();
             await fetchGuests();
             await fetchConfirmations();
-            await fetchAccounts();
-            await fetchBukti();
+            if (can('akun')) await fetchAccounts();
+            if (can('bukti')) await fetchBukti();
             setupFilters();
             renderStats();
             renderGuestList('all', '');
@@ -3849,6 +4385,13 @@
             wireMempelaiForm();
             renderAccountsList();
             wireAkunTab();
+            wireSecurityTab();
+            wireGuestExcel();
+            (function () {
+                const seen = {}; let n = 0;
+                allGuests.forEach(g => { const k = dupKey(g.nama_tamu, g.nomor_hp); if (seen[k]) n++; seen[k] = 1; });
+                if (n && !usingMockData) showDupNotice(`Ada <b>${n}</b> data tamu dengan nama &amp; nomor yang sama di Daftar Tamu.`);
+            })();
             wireBukti();
             renderBuktiList();
             navigateTo('dashboard');
