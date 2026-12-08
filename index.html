@@ -1029,6 +1029,24 @@
   .arch-flower.br{ width:62px; right:-50px; bottom:-30px; transform-origin:0 0; }
   .arch-flower.bl{ width:62px; left:-50px; bottom:-30px; transform-origin:100% 0; }
   #ngunduh-card{ margin-top:.4rem; }
+  /* Terima Tamu & Ngunduh Mantu: beri jarak napas antar blok */
+  #tt-block{ padding-bottom:.4rem; }
+  #tt-block .eyebrow{ display:block; }
+  #tt-tanggal{ margin-top:1rem; display:flex; flex-direction:column; gap:.35rem; }
+  #tt-tanggal p{ font-size:1.5rem; font-weight:bold; color:var(--gold-soft); margin:0; line-height:1.3; }
+  #tt-block .agenda{ margin-top:1.2rem; justify-content:center; }
+  #tt-block .agenda .item{ max-width:none; }
+  #ng-main{ margin-top:2.4rem; }
+  #ng-main.solo{ margin-top:0; }
+  #tt-sep{ width:185px; margin:2.2rem auto 0; display:block; }
+  /* ============ LAYAR KUNCI UNDANGAN ============ */
+  #lock-screen{ position:fixed; inset:0; z-index:99999; display:none; align-items:center; justify-content:center; padding:1.5rem; background:var(--bg,#faf6ef); color:var(--text,#2b2118); text-align:center; overflow-y:auto; }
+  #lock-screen.show{ display:flex; }
+  #lock-screen .lock-card{ max-width:420px; width:100%; border:1px solid var(--line,#e2d6c0); background:var(--surface,#fff); border-radius:var(--radius,18px); padding:2rem 1.5rem; }
+  #lock-screen .lock-ico{ font-size:2.6rem; line-height:1; }
+  #lock-screen h1{ font-size:1.6rem; margin:.9rem 0 .6rem; color:var(--gold-soft,#8A5C22); }
+  #lock-screen p{ font-size:.95rem; line-height:1.65; color:var(--muted,#6b5d4d); margin:0; }
+  #lock-screen .lock-actions{ margin-top:1.4rem; display:flex; flex-direction:column; gap:.6rem; align-items:center; }
   #ngunduh-card .agenda{ justify-content:center; }
   #ngunduh-card .agenda .item{ max-width:none; }
   .comment .head{ align-items:center; }
@@ -1136,6 +1154,15 @@
 </head>
 <body>
 
+<div id="lock-screen" role="alertdialog" aria-modal="true" aria-labelledby="lock-title" aria-describedby="lock-text">
+  <div class="lock-card">
+    <div class="lock-ico" aria-hidden="true">🔒</div>
+    <h1 class="serif" id="lock-title">Undangan ini bukan untuk Anda</h1>
+    <p id="lock-text"></p>
+    <div class="lock-actions"><a class="btn" id="lock-wa" href="#" target="_blank" rel="noopener" style="display:none;">Hubungi Mempelai</a></div>
+  </div>
+</div>
+
 <div id="gate" aria-hidden="true">
   <div class="gate-bg"></div>
   <img class="gate-door l" src="assets/img/gatekiriv4.webp" alt="">
@@ -1159,7 +1186,7 @@
     <img class="asset-deco" style="width: 100px;right: 5px;bottom: 27rem;opacity: 1;transform: rotate(1deg);" src="assets/img/floral-right1.png" alt="" aria-hidden="true">
     <span class="eyebrow" id="cv-eyebrow" aria-hidden="true">Undangan Pernikahan</span>
     <div class="cover-frame"><img id="cv-photo" src="" alt=""></div>
-    <h1 class="names serif" id="cv-names">— &amp; —</h1>
+    <h1 class="names serif" id="cv-names">- &amp; -</h1>
     <p class="to-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
     <p class="to-name serif" id="cv-guest">Tamu Undangan</p>
     <button class="btn solid" id="open-btn" type="button" style="margin-top:2rem;">Buka Undangan</button>
@@ -1172,8 +1199,8 @@
       <img class="bgimg" id="home-bg" src="" alt="" aria-hidden="true">
       <div class="content">
         <span class="eyebrow" id="hero-eyebrow" aria-hidden="true">Pernikahan</span>
-        <h1 class="names serif" id="hero-names" tabindex="-1">— &amp; —</h1>
-        <p class="date" id="hero-date">—</p>
+        <h1 class="names serif" id="hero-names" tabindex="-1">- &amp; -</h1>
+        <p class="date" id="hero-date">-</p>
         <div class="scroll-cue" aria-hidden="true">
           <div class="line"></div>
           <span class="eyebrow no-margin" style="letter-spacing:.2em;">scroll</span>
@@ -1197,9 +1224,9 @@
           <img class="asset-deco arch-flower br" src="assets/img/floral-right.png" alt="" aria-hidden="true">
           <div class="arch"><img id="wanita-foto" src="" alt=""></div>
         </div>
-        <h3 class="serif" id="wanita-nama">—</h3>
-        <p class="role" id="wanita-status">—</p>
-        <p class="parents" id="wanita-ortu">—</p>
+        <h3 class="serif" id="wanita-nama">-</h3>
+        <p class="role" id="wanita-status">-</p>
+        <p class="parents" id="wanita-ortu">-</p>
         <a class="ig-btn" id="wanita-ig" href="#" target="_blank" rel="noopener" style="display:none;"></a>
       </div>
 
@@ -1211,9 +1238,9 @@
           <img class="asset-deco arch-flower bl" src="assets/img/floral-left.png" alt="" aria-hidden="true">
           <div class="arch"><img id="pria-foto" src="" alt=""></div>
         </div>
-        <h3 class="serif" id="pria-nama">—</h3>
-        <p class="role" id="pria-status">—</p>
-        <p class="parents" id="pria-ortu">—</p>
+        <h3 class="serif" id="pria-nama">-</h3>
+        <p class="role" id="pria-status">-</p>
+        <p class="parents" id="pria-ortu">-</p>
         <a class="ig-btn" id="pria-ig" href="#" target="_blank" rel="noopener" style="display:none;"></a>
       </div>
     </section>
@@ -1223,10 +1250,10 @@
       <h2 class="sr-only" id="quotes-title">Firman Allah</h2>
       <span class="eyebrow" aria-hidden="true">Firman Allah</span>
       <div class="quote-card">
-        <p id="q1-teks">—</p><span class="src" id="q1-sumber">—</span>
+        <p id="q1-teks">-</p><span class="src" id="q1-sumber">-</span>
       </div>
       <div class="quote-card">
-        <p id="q2-teks">—</p><span class="src" id="q2-sumber">—</span>
+        <p id="q2-teks">-</p><span class="src" id="q2-sumber">-</span>
       </div>
     </section>
 
@@ -1253,24 +1280,24 @@
       </div>
 
       <p style="font-size:.9rem; color:var(--muted);">Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaAllah kami akan menyelenggarakan acara pada:</p>
-      <p class="serif" style="font-size: 2.3rem;color:var(--gold-soft);margin-top: 1rem;font-weight: bold;" id="cd-tanggal">—</p>
+      <p class="serif" style="font-size: 2.6rem;color:var(--gold-soft);margin-top: 1rem;font-weight: bold;" id="cd-tanggal">-</p>
 
       <div class="agenda">
-        <div class="item"><h3 class="serif">Akad</h3><p id="waktu-akad">—</p></div>
-        <div class="item"><h3 class="serif">Resepsi</h3><p id="waktu-resepsi">—</p></div>
+        <div class="item"><h3 class="serif">Akad</h3><p id="waktu-akad">-</p></div>
+        <div class="item"><h3 class="serif">Resepsi</h3><p id="waktu-resepsi">-</p></div>
       </div>
 
       <!-- REVISI: foto busana wedding + deskripsi dress code -->
       <div class="dresscode">
         <span class="lbl eyebrow no-margin">Dress Code</span>
         <div class="dresscode-photos" id="dresscode-photos"></div>
-        <p id="dresscode-text" style="margin-top:.4rem;">—</p>
+        <p id="dresscode-text" style="margin-top:.4rem;">-</p>
       </div>
 
       <div class="location-card">
         <span class="eyebrow" aria-hidden="true">Tempat Acara</span>
-        <h3 class="serif" id="lokasi-nama">—</h3>
-        <p id="lokasi-alamat">—</p>
+        <h3 class="serif" id="lokasi-nama">-</h3>
+        <p id="lokasi-alamat">-</p>
 
         <div class="map-embed" id="lokasi-map-wrap" style="display:none;">
           <iframe
@@ -1289,24 +1316,36 @@
 
       <div id="ngunduh-card" role="group" aria-labelledby="ng-judul" style="display:none;">
         <img class="section-ornament" style="width:185px;margin:2rem auto .4rem;" src="assets/img/divider.png" alt="" aria-hidden="true">
+
+        <!-- TERIMA TAMU (opsional) - tanggal boleh lebih dari satu, dipisah titik koma (;) -->
+        <div id="tt-block" role="group" aria-labelledby="tt-judul" style="display:none;">
+          <span class="eyebrow" id="tt-judul">Terima Tamu</span>
+          <div id="tt-tanggal"><p class="serif">-</p></div>
+          <div class="agenda">
+            <div class="item"><h3 class="serif">Terima Tamu</h3><p id="tt-waktu">-</p></div>
+          </div>
+          <img class="section-ornament" id="tt-sep" src="assets/img/divider.png" alt="" aria-hidden="true">
+        </div>
+
+        <div id="ng-main">
         <span class="eyebrow" id="ng-judul">Ngunduh Mantu</span>
-        <p class="serif" style="font-size:2rem; color:var(--gold-soft); margin-top:1rem; font-weight: bold;" id="ng-tanggal">—</p>
+        <p class="serif" style="font-size:2rem; color:var(--gold-soft); margin-top:1rem; font-weight: bold;" id="ng-tanggal">-</p>
 
         <div class="agenda">
-          <div class="item"><h3 class="serif">Ngunduh Mantu</h3><p id="ng-waktu">—</p></div>
+          <div class="item"><h3 class="serif">Ngunduh Mantu</h3><p id="ng-waktu">-</p></div>
         </div>
 
         <!-- REVISI: foto busana ngunduh mantu + deskripsi dress code -->
         <div class="dresscode" id="ng-dress-wrap">
           <span class="lbl eyebrow no-margin">Dress Code</span>
           <div class="dresscode-photos" id="ng-dress-photos"></div>
-          <p id="ng-dress" style="margin-top:.4rem;">—</p>
+          <p id="ng-dress" style="margin-top:.4rem;">-</p>
         </div>
 
         <div class="location-card">
           <span class="eyebrow" aria-hidden="true">Tempat Acara</span>
-          <h3 class="serif" id="ng-lokasi">—</h3>
-          <p id="ng-alamat">—</p>
+          <h3 class="serif" id="ng-lokasi">-</h3>
+          <p id="ng-alamat">-</p>
 
           <div class="map-embed" id="ng-map-wrap" style="display:none;">
             <iframe id="ng-map" src="" title="Pratinjau peta lokasi ngunduh mantu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen aria-label="Pratinjau peta lokasi ngunduh mantu"></iframe>
@@ -1314,6 +1353,7 @@
 
           <a class="btn" id="ng-link" href="#" target="_blank" rel="noopener">Lihat Google Maps</a>
         </div>
+        </div><!-- /ng-main -->
       </div>
     </section>
 
@@ -1357,12 +1397,12 @@
       <p style="font-size:.9rem; color:var(--muted); margin-top:.6rem;">Doa restu Anda adalah hadiah terbesar. Namun jika ingin memberi tanda kasih, dapat melalui:</p>
 
       <div class="gift-card">
-        <div class="row"><span class="bank-id"><img class="bank-logo" id="bank-logo" src="" alt="" style="display:none;"><span id="bank-nama">—</span></span><span class="lbl">Transfer</span></div>
+        <div class="row"><span class="bank-id"><img class="bank-logo" id="bank-logo" src="" alt="" style="display:none;"><span id="bank-nama">-</span></span><span class="lbl">Transfer</span></div>
         <div class="row" style="margin-top:.6rem;">
-          <div><span class="lbl" style="display:block;">A/N</span><span class="val" id="bank-anama">—</span></div>
+          <div><span class="lbl" style="display:block;">A/N</span><span class="val" id="bank-anama">-</span></div>
         </div>
         <div class="row" style="margin-top:.6rem;">
-          <span class="val" id="bank-rekening">—</span>
+          <span class="val" id="bank-rekening">-</span>
           <button class="copy" type="button" id="copy-rek-1" data-copy-target="bank-rekening">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span class="copy-label">Salin</span>
@@ -1371,12 +1411,12 @@
       </div>
 
       <div class="gift-card" id="gift-card-bank-2" style="display:none;">
-        <div class="row"><span class="bank-id"><img class="bank-logo" id="bank-logo-2" src="" alt="" style="display:none;"><span id="bank-nama-2">—</span></span><span class="lbl">Transfer</span></div>
+        <div class="row"><span class="bank-id"><img class="bank-logo" id="bank-logo-2" src="" alt="" style="display:none;"><span id="bank-nama-2">-</span></span><span class="lbl">Transfer</span></div>
         <div class="row" style="margin-top:.6rem;">
-          <div><span class="lbl" style="display:block;">A/N</span><span class="val" id="bank-anama-2">—</span></div>
+          <div><span class="lbl" style="display:block;">A/N</span><span class="val" id="bank-anama-2">-</span></div>
         </div>
         <div class="row" style="margin-top:.6rem;">
-          <span class="val" id="bank-rekening-2">—</span>
+          <span class="val" id="bank-rekening-2">-</span>
           <button class="copy" type="button" id="copy-rek-2" data-copy-target="bank-rekening-2">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span class="copy-label">Salin</span>
@@ -1386,11 +1426,11 @@
 
       <div class="gift-card">
         <div class="row"><span>Kirim Hadiah Fisik</span><span class="lbl">Gift</span></div>
-        <div class="row" style="margin-top:.6rem;"><span class="val" id="gift-nama">—</span></div>
+        <div class="row" style="margin-top:.6rem;"><span class="val" id="gift-nama">-</span></div>
         <details>
           <summary>Lihat alamat</summary>
           <div class="row" style="margin-top:.6rem;">
-            <span class="val" id="gift-alamat" style="font-size:.88rem;">—</span>
+            <span class="val" id="gift-alamat" style="font-size:.88rem;">-</span>
             <button class="copy" type="button" id="copy-alamat" data-copy-target="gift-alamat">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span class="copy-label">Salin</span>
@@ -1564,8 +1604,8 @@
   <div class="ui-modal-backdrop" data-ui-modal-close></div>
   <div class="ui-modal-box">
     <div class="ui-modal-icon" id="ui-modal-icon" data-type="info" aria-hidden="true"></div>
-    <h3 class="ui-modal-title" id="ui-modal-title">—</h3>
-    <p class="ui-modal-message" id="ui-modal-message">—</p>
+    <h3 class="ui-modal-title" id="ui-modal-title">-</h3>
+    <p class="ui-modal-message" id="ui-modal-message">-</p>
     <p class="ui-modal-arabic arabic" id="ui-modal-arabic" lang="ar" dir="rtl" hidden></p>
     <p class="ui-modal-doa" id="ui-modal-doa" hidden></p>
     <div class="ui-modal-actions">
@@ -1624,6 +1664,7 @@ const FALLBACK_DATA = {
   wedding_album_judul: "Momen Bahagia", wedding_album_deskripsi: "", wedding_album_url: "", wedding_album_link: "",
   wedding_album_link_aktif_dari: "", wedding_album_link_label: "Buka Album",
   wedding_album_link_teks_cooming_soon: "Album akan dibuka pada $tanggal",
+  terima_tamu_aktif: "off", terima_tamu_tanggal: "", terima_tamu_waktu: "",
   ngunduh_tanggal_tampil: "Minggu, 10 Januari 2027",
   waktu_ngunduh_mantu: "13.00 - Selesai",
   ngunduh_nama_lokasi: "Rumah Mempelai Pria",
@@ -1673,6 +1714,34 @@ const qs = new URLSearchParams(location.search);
 const guestName = decodeURIComponent(qs.get('to') || 'Tamu Undangan').replace(/\+/g, ' ');
 const guestId = (qs.get('k') || qs.get('id') || '').trim();
 
+/** ID perangkat acak (disimpan di browser) - dipakai server untuk mengikat 1 undangan ke perangkat tamu. */
+function getDeviceId(){
+  const KEY = 'inv_dev_id';
+  let id = '';
+  try{ id = localStorage.getItem(KEY) || ''; }catch(e){}
+  if(!id){ try{ const m = document.cookie.match(/(?:^|; )inv_dev_id=([^;]+)/); if(m) id = m[1]; }catch(e){} }
+  if(!id){
+    const a = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    id = Array.from(a, b => ('0' + b.toString(16)).slice(-2)).join('');
+  }
+  try{ localStorage.setItem(KEY, id); }catch(e){}
+  try{ document.cookie = 'inv_dev_id=' + id + '; max-age=31536000; path=/; SameSite=Lax'; }catch(e){}
+  return id;
+}
+
+function showLockScreen(lk){
+  const el = $('lock-screen'); if(!el) return;
+  $('lock-title').textContent = (lk && lk.judul) || 'Undangan ini bukan untuk Anda';
+  $('lock-text').textContent = (lk && lk.isi) || 'Tautan ini bersifat pribadi - satu undangan untuk satu tamu.';
+  const wa = $('lock-wa'), num = String((lk && lk.kontak) || '').replace(/\D/g, '').replace(/^0/, '62');
+  if(num){ wa.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Halo, saya ingin membuka undangan pernikahan tetapi tautannya terblokir.'); wa.style.display = ''; }
+  el.classList.add('show');
+  const c = $('content'); if(c) c.style.display = 'none';
+  const w = $('welcome'); if(w) w.style.display = 'none';
+  const g = $('gate'); if(g) g.style.display = 'none';
+}
+
 /** Helper: parsing tanggal dengan konsistensi WIB */
 function parseToDateWIB(str){
   if(!str) return null;
@@ -1705,7 +1774,7 @@ const ICONS = {
 };
 
 /* ======================================================================
-   REVISI: VIDEO EMBED — Momen Kami (#gallery) & Cerita Kami (#story)
+   REVISI: VIDEO EMBED - Momen Kami (#gallery) & Cerita Kami (#story)
    Mendukung: file video langsung, YouTube, TikTok, Instagram Reels/Post,
    Vimeo, atau iframe/link lain (generic). Lihat SETUP.md untuk detail
    keterbatasan tiap sumber (kontrol play/pause/mute/loop penuh hanya
@@ -1930,7 +1999,7 @@ function buildSectionVideoEl(rawUrl, s){
         muteBtn.title = ctl.muted ? 'Nyalakan suara video' : 'Matikan suara video';
         muteBtn.setAttribute('aria-pressed', ctl.muted ? 'false' : 'true');
         muteBtn.setAttribute('aria-label', ctl.muted ? 'Nyalakan suara video' : 'Matikan suara video');
-        hint.textContent = ctl.playing && ctl.muted ? 'Video berjalan tanpa suara — ketuk tombol suara untuk menyalakannya.'
+        hint.textContent = ctl.playing && ctl.muted ? 'Video berjalan tanpa suara - ketuk tombol suara untuk menyalakannya.'
                           : ctl.playing ? 'Musik latar dikecilkan selama video diputar.' : 'Musik latar akan mengecil otomatis saat video diputar.';
       } else {
         playBtn.innerHTML = ctl.playing ? '🎵 Kembalikan Musik Latar' : '🎧 Kecilkan Musik Latar';
@@ -2018,7 +2087,7 @@ async function apiPost(payload){
 }
 
 /* ======================================================================
-   UI MODAL — pengganti alert() & confirm() bawaan browser
+   UI MODAL - pengganti alert() & confirm() bawaan browser
    ====================================================================== */
 const UI_MODAL_ICONS = {
   info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
@@ -2174,7 +2243,7 @@ $('uiModal').addEventListener('keydown', (e) => {
    RENDER
    ====================================================================== */
 /* ======================================================================
-   BUKTI TRANSFER / RESI KADO — kompres di browser (maks. 100 KB), lalu unggah
+   BUKTI TRANSFER / RESI KADO - kompres di browser (maks. 100 KB), lalu unggah
    ke Apps Script (disimpan ke Google Drive). id tamu diambil otomatis dari
    parameter ?k= pada link undangan dan tidak ditampilkan ke tamu.
    Semua hasil (berhasil / gagal / validasi) tampil lewat modal UI sistem.
@@ -2187,7 +2256,7 @@ function formatBytes(n){
   if(n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
   return (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
 }
-/* Baris progres kecil (bukan pesan hasil) — hasil akhir selalu lewat modal. */
+/* Baris progres kecil (bukan pesan hasil) - hasil akhir selalu lewat modal. */
 function setProofStatus(text){
   const el = $('p-status');
   if(!el) return;
@@ -2611,7 +2680,7 @@ function renderFooter(cfg){
 function setBank(logoId, nameId, url, nama){
   const img = $(logoId), nm = $(nameId);
   url = String(url || '').trim(); nama = String(nama || '').trim();
-  nm.textContent = nama || '—';
+  nm.textContent = nama || '-';
   if(url){
     img.onerror = () => { img.style.display = 'none'; nm.style.display = ''; };   /* logo gagal dimuat → tampilkan teks */
     img.src = url; img.alt = nama || 'Logo bank'; img.style.display = '';
@@ -2640,8 +2709,23 @@ function embedSrcOf(raw, addr, name){
 
 function renderNgunduh(cfg){
   const card = $('ngunduh-card'); if(!card) return;
-  const has = cfg.ngunduh_tanggal_tampil || cfg.waktu_ngunduh_mantu || cfg.ngunduh_nama_lokasi;
+  const hasNg = cfg.ngunduh_tanggal_tampil || cfg.waktu_ngunduh_mantu || cfg.ngunduh_nama_lokasi;
+  const dates = String(cfg.terima_tamu_tanggal || '').split(';').map(x => x.trim()).filter(Boolean);
+  const hasTt = String(cfg.terima_tamu_aktif).toLowerCase() === 'on' && (dates.length || cfg.terima_tamu_waktu);
+  const has = hasNg || hasTt;
   card.dataset.hasData = has ? '1' : '';
+  const tt = $('tt-block');
+  if(tt){
+    tt.style.display = hasTt ? '' : 'none';
+    const box = $('tt-tanggal'); box.innerHTML = '';
+    (dates.length ? dates : ['-']).forEach(d => { const p = document.createElement('p'); p.className = 'serif'; p.textContent = d; box.appendChild(p); });
+    tt.querySelector('.agenda').style.display = cfg.terima_tamu_waktu ? '' : 'none';
+    setText('tt-waktu', cfg.terima_tamu_waktu);
+    $('tt-sep').style.display = hasNg ? '' : 'none';
+  }
+  const ngMain = $('ng-main');
+  ngMain.style.display = hasNg ? '' : 'none';
+  ngMain.classList.toggle('solo', !hasTt);
   /* REVISI: sembunyikan wrap dress code ngunduh jika tidak ada foto & tidak ada teks */
   const nPhotos = String(cfg.ngunduh_dress_code_foto_url || '').split(',').filter(s => s.trim()).length;
   $('ng-dress-wrap').style.display = (cfg.ngunduh_dress_code || nPhotos) ? '' : 'none';
@@ -2680,7 +2764,7 @@ const ACARA_ICONS = {
   'Ngunduh Mantu': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27S4 19.5 4 11.8A6.3 6.3 0 0 1 16 8.6a6.3 6.3 0 0 1 12 3.2C28 19.5 16 27 16 27z"/></svg>'
 };
 function buildAcaraOptions(){
-  const list = ['Akad', 'Resepsi'].concat(ngunduhAktif() ? ['Ngunduh Mantu'] : []);
+  const list = ['Akad', 'Resepsi'].concat((ngunduhAktif() && $('ng-main').style.display !== 'none') ? ['Ngunduh Mantu'] : []);
   const checked = Array.from(document.querySelectorAll('#acara-grid input:checked')).map(i => i.value);
   $('acara-grid').innerHTML = list.map(a => `<label class="acara-opt"><input type="checkbox" name="acara" value="${a}" ${checked.includes(a) ? 'checked' : ''}><span class="acara-card">${ACARA_ICONS[a]}<span>${a}</span></span></label>`).join('');
   $('acara-grid').style.gridTemplateColumns = `repeat(${list.length},1fr)`;
@@ -2768,7 +2852,7 @@ function setupAlbumLink(cfg){
   const aktifDari = String(cfg.wedding_album_link_aktif_dari || '').trim();
   if(albumTimer){ clearInterval(albumTimer); albumTimer = null; }
 
-  // Terapkan status terkunci/terbuka — URL HANYA dimasukkan ke DOM saat terbuka
+  // Terapkan status terkunci/terbuka - URL HANYA dimasukkan ke DOM saat terbuka
   const applyLocked = (locked) => {
     if(locked){
       link.classList.add('coming-soon');
@@ -3302,10 +3386,10 @@ function applyThemeMode(){
 }
 
 /* ======================================================================
-   ANIMASI — Motion + Lenis
+   ANIMASI - Motion + Lenis
    ====================================================================== */
 let opened = false, motionStart = 0, lenis = null;
-const MO_SEL = '#home .content > *, #bride h2 ~ *, .couple-card, .arch, .ig-btn, #quotes .eyebrow, .quote-card, #story .center > *, .story-item, #wedding-date .eyebrow, #ng-tanggal, .countdown, .agenda .item, .dresscode, .location-card, #livestream .eyebrow, #livestream h2, #livestream p, .live-btn, #gallery .eyebrow, #gallery h2, .gal-item, .section-video-block, #wedding-album .eyebrow, #wedding-album h2, .album-media-item, #gift .eyebrow, #gift h2, .gift-card, #comment .eyebrow, #comment h2, #rsvp-form .field, .submit-row, .comment, footer > *';
+const MO_SEL = '#home .content > *, #bride h2 ~ *, .couple-card, .arch, .ig-btn, #quotes .eyebrow, .quote-card, #story .center > *, .story-item, #wedding-date .eyebrow, #ng-tanggal, #tt-judul, #tt-tanggal, .countdown, .agenda .item, .dresscode, .location-card, #livestream .eyebrow, #livestream h2, #livestream p, .live-btn, #gallery .eyebrow, #gallery h2, .gal-item, .section-video-block, #wedding-album .eyebrow, #wedding-album h2, .album-media-item, #gift .eyebrow, #gift h2, .gift-card, #comment .eyebrow, #comment h2, #rsvp-form .field, .submit-row, .comment, footer > *';
 const MO_STYLE = {
   naik:  (i) => ({ transform: 'translateY(34px)' }),
   pudar: (i) => ({ transform: 'none' }),
@@ -3353,7 +3437,13 @@ async function init(){
   applyTema(FALLBACK_TEMA);
 
   try{
-    const res = await apiGet('config');
+    const res = await apiGet('config', { k: guestId, d: getDeviceId() });
+    if(res.ok && res.locked){
+      if(res.tema) applyTema(res.tema);
+      showLockScreen(res.lock);
+      $('loading').style.display = 'none';
+      return;
+    }
     if(res.ok){
       CFG = { ...FALLBACK_DATA, ...res.data };
       if(res.tema) applyTema(res.tema);
