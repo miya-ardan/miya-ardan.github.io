@@ -900,6 +900,20 @@
         .page-nav-group .btn-sm:disabled{ opacity:0.4; cursor:not-allowed; }
         .page-info{ font-size:0.75rem; color:var(--muted); white-space:nowrap; }
 
+        /* ===== ANTI-ZOOM OTOMATIS SAAT MENGETIK (iOS/Android zoom bila font input < 16px) ===== */
+        html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+        @media (max-width:900px), (hover:none) and (pointer:coarse){
+            input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea{ font-size:16px !important; }
+        }
+        /* ===== PILIH MASSAL ===== */
+        .sel-col{ width:34px; text-align:center; }
+        .sel-col input{ width:17px; height:17px; cursor:pointer; accent-color:var(--gold); }
+        .bulk-bar{
+            display:none; align-items:center; gap:0.6rem; flex-wrap:wrap; margin:0 0 0.7rem; padding:0.55rem 0.8rem;
+            background:var(--surface-2); border:1px solid var(--border); border-radius:10px; font-size:0.82rem;
+        }
+        .bulk-bar .bulk-count{ font-weight:600; margin-right:auto; }
+
         /* ===== SECURITY / RBAC / IMPOR ===== */
         .form-field select, .form-field textarea.sec-ta{
             width:100%; padding:0.6rem 0.8rem; font-size:0.88rem; border:1px solid var(--border);
@@ -1194,10 +1208,16 @@
                         <input type="text" id="guestSearch" placeholder="Cari nama..." />
                     </div>
                 </div>
+                <div class="bulk-bar" id="bulk-guests" role="region" aria-label="Aksi massal">
+                    <span class="bulk-count">0 dipilih</span>
+                    <button type="button" class="btn-sm danger" id="bulkDelGuests">🗑️ Hapus terpilih</button>
+                    <button type="button" class="btn-sm bulk-clear" data-sel="guests">Batal pilih</button>
+                </div>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
+                                <th class="sel-col"><input type="checkbox" id="selAll-guests" aria-label="Pilih semua tamu"></th>
                                 <th style="width:30px;">#</th>
                                 <th>Nama</th>
                                 <th>Jenis Tamu</th>
@@ -1209,7 +1229,7 @@
                             </tr>
                         </thead>
                         <tbody id="guestTableBody">
-                            <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:1.5rem;">Memuat data...</td></tr>
+                            <tr><td colspan="9" style="text-align:center;color:var(--muted);padding:1.5rem;">Memuat data...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1238,10 +1258,16 @@
                     <button class="btn-sm primary" id="sendAllBtn">Kirim Semua</button>
                     <button class="btn-sm danger" id="resetStatusBtn">↺ Reset Status</button>
                 </div>
+                <div class="bulk-bar" id="bulk-send" role="region" aria-label="Aksi massal">
+                    <span class="bulk-count">0 dipilih</span>
+                    <button type="button" class="btn-sm danger" id="bulkResetSend">↺ Reset status terpilih</button>
+                    <button type="button" class="btn-sm bulk-clear" data-sel="send">Batal pilih</button>
+                </div>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
+                                <th class="sel-col"><input type="checkbox" id="selAll-send" aria-label="Pilih semua tamu"></th>
                                 <th style="width:30px;">#</th>
                                 <th>Nama</th>
                                 <th>Jenis Tamu</th>
@@ -1251,7 +1277,7 @@
                             </tr>
                         </thead>
                         <tbody id="sendTableBody">
-                            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.5rem;">Memuat data...</td></tr>
+                            <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Memuat data...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1316,10 +1342,16 @@
                         <input type="text" id="buktiSearch" placeholder="Cari nama atau ID..." />
                     </div>
                 </div>
+                <div class="bulk-bar" id="bulk-bukti" role="region" aria-label="Aksi massal">
+                    <span class="bulk-count">0 dipilih</span>
+                    <button type="button" class="btn-sm danger" id="bulkDelBukti">🗑️ Hapus terpilih</button>
+                    <button type="button" class="btn-sm bulk-clear" data-sel="bukti">Batal pilih</button>
+                </div>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
+                                <th class="sel-col"><input type="checkbox" id="selAll-bukti" aria-label="Pilih semua bukti"></th>
                                 <th style="width:150px;">Waktu</th>
                                 <th style="width:120px;">ID Tamu</th>
                                 <th>Yang Transfer</th>
@@ -1329,7 +1361,7 @@
                             </tr>
                         </thead>
                         <tbody id="buktiTableBody">
-                            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.5rem;">Memuat data...</td></tr>
+                            <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Memuat data...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1396,7 +1428,7 @@
                 </div>
                 <div id="temaPreviewBox" class="tema-preview-box">
                     <div class="tp-eyebrow">Undangan Pernikahan</div>
-                    <div class="tp-title">Rasya &amp; Rizky</div>
+                    <div class="tp-title">Pengantin Wanita &amp; Pengantin Pria</div>
                     <div class="tp-quote">"Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat."</div>
                     <div class="tp-count">
                         <span>12<small>Hari</small></span>
@@ -1453,7 +1485,7 @@
                 </div>
                 <div id="animPreview" class="tema-preview-box" style="margin-top:1rem;overflow:hidden;position:relative;">
                     <div class="anim-item tp-eyebrow">Pratinjau Animasi</div>
-                    <div class="anim-item tp-title">Rasya &amp; Rizky</div>
+                    <div class="anim-item tp-title">Pengantin Wanita &amp; Pengantin Pria</div>
                     <div class="anim-item tp-quote">"Kartu, teks, dan tombol masuk dengan gaya yang dipilih."</div>
                     <div class="anim-item"><span class="tp-btn">Buka Undangan</span></div>
                     <div class="anim-leaf" aria-hidden="true">🌿</div>
@@ -1784,9 +1816,23 @@
                     </div>
                 </div>
                 <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.8rem;">Setiap akun punya peran yang menentukan menu yang bisa dibuka. Password disimpan terenkripsi (hash) dan tidak pernah ditampilkan — Anda hanya bisa mengatur ulang dengan password baru.</p>
+                <div class="toolbar">
+                    <select class="jenis-filter-select" id="akunRoleFilter">
+                        <option value="all">Semua Peran</option>
+                        <option value="superadmin">Super Admin</option>
+                        <option value="pengantin">Pengantin</option>
+                        <option value="user">User Biasa</option>
+                    </select>
+                    <div class="search-box"><input type="text" id="akunSearch" placeholder="Cari username..." /></div>
+                </div>
+                <div class="bulk-bar" id="bulk-akun" role="region" aria-label="Aksi massal">
+                    <span class="bulk-count">0 dipilih</span>
+                    <button type="button" class="btn-sm danger" id="bulkDelAkun">🗑️ Hapus terpilih</button>
+                    <button type="button" class="btn-sm bulk-clear" data-sel="akun">Batal pilih</button>
+                </div>
                 <table>
-                    <thead><tr><th>Username</th><th style="width:150px;">Peran</th><th style="width:170px;">Aksi</th></tr></thead>
-                    <tbody id="accountsTableBody"><tr><td colspan="3" style="text-align:center;color:var(--muted);padding:1.2rem;">Memuat...</td></tr></tbody>
+                    <thead><tr><th class="sel-col"><input type="checkbox" id="selAll-akun" aria-label="Pilih semua akun"></th><th>Username</th><th style="width:150px;">Peran</th><th style="width:170px;">Aksi</th></tr></thead>
+                    <tbody id="accountsTableBody"><tr><td colspan="4" style="text-align:center;color:var(--muted);padding:1.2rem;">Memuat...</td></tr></tbody>
                 </table>
             </div>
 
@@ -1906,7 +1952,7 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script>window.XLSX || document.write('<script src="assets/js/xlsx.full.min.js"><\/script>');</script>
+    <script>window.XLSX || document.write('<script src="assets/xlsx.full.min.js"><\/script>');</script>
     <script>
         // ========================================================================
         //  SESI LOGIN
@@ -1952,7 +1998,6 @@
                 document.getElementById('loginScreen').classList.add('hidden');
                 document.getElementById('mainContent').style.display = 'block';
                 document.getElementById('sidebar').style.display = 'flex';
-                document.getElementById('mobileToggle').style.display = 'flex';
                 if (typeof initDashboard === 'function') {
                     if (!window._dashboardInited) {
                         window._dashboardInited = true;
@@ -1963,7 +2008,6 @@
                 document.getElementById('loginScreen').classList.remove('hidden');
                 document.getElementById('mainContent').style.display = 'none';
                 document.getElementById('sidebar').style.display = 'none';
-                document.getElementById('mobileToggle').style.display = 'none';
                 window._dashboardInited = false;
             }
         }
@@ -2805,7 +2849,7 @@
                 const res = await apiGet('guests', { token: getToken() });
                 if (handleSessionError(res.error)) return;
                 if (res.ok) { kunciCounts = res.kunci || {}; lockAktif = !!res.lock_aktif; }
-                if (res.ok && Array.isArray(res.data) && res.data.length > 0) {
+                if (res.ok && Array.isArray(res.data)) {
                     allGuests = res.data.map(g => ({
                         ...g,
                         nomor_hp: String(g.nomor_hp || '').trim(),
@@ -3069,8 +3113,9 @@
 
             if (list.length === 0) {
                 tbody.innerHTML =
-                    `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:1.5rem;">Tidak ada tamu.</td></tr>`;
+                    `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:1.5rem;">Tidak ada tamu.</td></tr>`;
                 $('guestPagination').innerHTML = '';
+                bindSel('guests', [], () => {});
                 return;
             }
 
@@ -3080,6 +3125,7 @@
                 const statusLabel = isSent(g.nomor_hp) ? '✅ Sudah' : '⬜ Belum';
                 const absen = g.status_absen || '';
                 return `<tr>
+                ${selCell('guests', g._row)}
                 <td>${(guestPager.pageSize === 'all' ? 0 : (guestPager.page - 1) * guestPager.pageSize) + idx + 1}</td>
                 <td><strong>${escapeHtml(g.nama_tamu)}</strong></td>
                 <td>${escapeHtml(g.jenis_tamu || '-')}</td>
@@ -3094,6 +3140,7 @@
               </tr>`;
             }).join('');
             renderPaginationBar('guestPagination', guestPager, totalPages, () => renderGuestList(filter, search));
+            bindSel('guests', list.map(g => g._row), () => renderGuestList(filter, search));
 
             qsa('.reset-lock-btn', tbody).forEach(btn => {
                 btn.addEventListener('click', async () => {
@@ -3130,8 +3177,9 @@
 
             if (list.length === 0) {
                 tbody.innerHTML =
-                    `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.5rem;">Tidak ada tamu.</td></tr>`;
+                    `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Tidak ada tamu.</td></tr>`;
                 $('sendPagination').innerHTML = '';
+                bindSel('send', [], () => {});
                 return;
             }
 
@@ -3140,6 +3188,7 @@
                 const sent = isSent(g.nomor_hp);
                 const statusLabel = sent ? '✅ Sudah' : '⬜ Belum';
                 return `<tr>
+                ${selCell('send', g._row)}
                 <td>${(sendPager.pageSize === 'all' ? 0 : (sendPager.page - 1) * sendPager.pageSize) + idx + 1}</td>
                 <td><strong>${escapeHtml(g.nama_tamu)}</strong></td>
                 <td>${escapeHtml(g.jenis_tamu || '-')}</td>
@@ -3153,6 +3202,7 @@
               </tr>`;
             }).join('');
             renderPaginationBar('sendPagination', sendPager, totalPages, () => renderSendList(filter, search));
+            bindSel('send', list.map(g => g._row), () => renderSendList(filter, search));
 
             qsa('.send-wa-btn', tbody).forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -3314,8 +3364,9 @@
             $('buktiCount').textContent = list.length + ' bukti';
 
             if (list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.5rem;">Belum ada bukti transfer.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Belum ada bukti transfer.</td></tr>';
                 $('buktiPagination').innerHTML = '';
+                bindSel('bukti', [], () => {});
                 return;
             }
 
@@ -3330,6 +3381,7 @@
                     ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn-sm primary" style="text-decoration:none;display:inline-block;">🔗 Buka</a>`
                     : '-';
                 return `<tr>
+                    ${selCell('bukti', b.bukti_id)}
                     <td>${escapeHtml(waktu)}</td>
                     <td><code>${escapeHtml(b.id_tamu || '—')}</code></td>
                     <td><strong>${escapeHtml(b.nama)}</strong>${beda}</td>
@@ -3339,6 +3391,7 @@
                 </tr>`;
             }).join('');
             renderPaginationBar('buktiPagination', buktiPager, totalPages, renderBuktiList);
+            bindSel('bukti', list.map(b => b.bukti_id), renderBuktiList);
             qsa('.delete-bukti-btn', tbody).forEach(btn => {
                 btn.addEventListener('click', () => deleteBukti(btn.dataset.id, btn.dataset.nama));
             });
@@ -3649,12 +3702,17 @@
             if (!tbody) return;
             $('akunMeLabel').textContent = myUsername || '—';
             $('akunMeRole').textContent = ROLE_LABEL[getRole()] || '—';
-            if (accountsCache.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:1.2rem;">Belum ada akun.</td></tr>';
+            const aq = ($('akunSearch').value || '').trim().toLowerCase();
+            const arole = $('akunRoleFilter').value;
+            const accList = accountsCache.filter(a => (arole === 'all' || a.role === arole) && (!aq || a.username.toLowerCase().includes(aq)));
+            if (accList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:1.2rem;">${accountsCache.length ? 'Tidak ada akun yang cocok dengan pencarian/filter.' : 'Belum ada akun.'}</td></tr>`;
+                bindSel('akun', [], () => {});
                 return;
             }
-            tbody.innerHTML = accountsCache.map(a => `
+            tbody.innerHTML = accList.map(a => `
                 <tr>
+                    ${selCell('akun', a.username)}
                     <td>${escapeHtml(a.username)}${a.username === myUsername ? ' <span class="badge">Anda</span>' : ''}</td>
                     <td><select class="role-select" data-user="${escapeHtml(a.username)}" ${a.username === myUsername ? 'disabled title="Peran akun yang sedang dipakai tidak bisa diubah sendiri"' : ''}>
                         ${['user','pengantin','superadmin'].map(r => `<option value="${r}" ${a.role === r ? 'selected' : ''}>${ROLE_LABEL[r]}</option>`).join('')}
@@ -3665,6 +3723,7 @@
                     </td>
                 </tr>`).join('');
 
+            bindSel('akun', accList.map(a => a.username), renderAccountsList);
             qsa('.role-select', tbody).forEach(sel => {
                 sel.addEventListener('change', async () => {
                     try {
@@ -4002,6 +4061,8 @@
             const existingKeys = new Set(allGuests.map(g => dupKey(g.nama_tamu, g.nomor_hp)));
             const plan = { creates: [], updates: [], same: 0, skipped: [], dupNew: [], dupGroups: [] };
             const seenNew = new Map();
+            const usedRows = new Set();
+            const idless = allGuests.filter(g => !String(g.id_tamu || '').trim());
 
             rows.forEach((r, i) => {
                 const line = i + 2;
@@ -4019,6 +4080,16 @@
                     const changed = nama !== String(g.nama_tamu || '') || jenis !== String(g.jenis_tamu || '') || normPhone(hp) !== normPhone(g.nomor_hp) || hp !== String(g.nomor_hp || '') || st !== !!g.status_kirim;
                     if (changed) plan.updates.push({ id_tamu: id, line, before: g, fields: { nama_tamu: nama, jenis_tamu: jenis, nomor_hp: hp, status_kirim: st } });
                     else plan.same++;
+                    return;
+                }
+                // id kosong: cek dulu apakah ini baris lama di sheet yang memang belum punya id_tamu
+                // (cocokkan nama; utamakan nomor urut yang sama). Bila ya, baris itu DIISI/DIPERBARUI di tempat, bukan ditambah baru.
+                const cand = idless.filter(g => !usedRows.has(g._row) && normName(g.nama_tamu) === normName(nama));
+                const match = cand.find(g => String(g.no) === String(r.no || '').trim()) || cand[0];
+                if (match) {
+                    usedRows.add(match._row);
+                    const st0 = 'status_kirim' in r && String(r.status_kirim).trim() !== '' ? parseBool(r.status_kirim) : !!match.status_kirim;
+                    plan.updates.push({ id_tamu: '', row: match._row, match_nama: match.nama_tamu, line, before: match, newId: true, fields: { nama_tamu: nama, jenis_tamu: jenis, nomor_hp: hp, status_kirim: st0 } });
                     return;
                 }
                 const key = dupKey(nama, hp);
@@ -4045,7 +4116,7 @@
                 <div><b>${dupCount}</b>duplikat</div>
                 <div><b>${p.skipped.length}</b>dilewati</div>`;
             const parts = [];
-            if (p.updates.length) parts.push('<b>Diubah:</b><div class="imp-list">' + p.updates.slice(0, 50).map(u => `<div>Baris ${u.line}: ${escapeHtml(u.before.nama_tamu)} → ${escapeHtml(u.fields.nama_tamu)} · ${escapeHtml(u.fields.jenis_tamu || '-')} · ${escapeHtml(u.fields.nomor_hp || '-')}</div>`).join('') + (p.updates.length > 50 ? `<div>…dan ${p.updates.length - 50} lainnya</div>` : '') + '</div>');
+            if (p.updates.length) parts.push('<b>Diubah:</b><div class="imp-list">' + p.updates.slice(0, 50).map(u => `<div>Baris ${u.line}: ${escapeHtml(u.before.nama_tamu)} → ${escapeHtml(u.fields.nama_tamu)} · ${escapeHtml(u.fields.jenis_tamu || '-')} · ${escapeHtml(u.fields.nomor_hp || '-')}${u.newId ? ' <i>(id_tamu & link dibuatkan)</i>' : ''}</div>`).join('') + (p.updates.length > 50 ? `<div>…dan ${p.updates.length - 50} lainnya</div>` : '') + '</div>');
             if (p.creates.length) parts.push('<b>Baru:</b><div class="imp-list">' + p.creates.slice(0, 50).map(c => `<div>${c.dup ? '⚠️ ' : ''}Baris ${c.line}: ${escapeHtml(c.nama_tamu)} · ${escapeHtml(c.jenis_tamu || '-')} · ${escapeHtml(c.nomor_hp || '-')}${c.dup ? ' <i>(' + c.dupWith + ')</i>' : ''}</div>`).join('') + (p.creates.length > 50 ? `<div>…dan ${p.creates.length - 50} lainnya</div>` : '') + '</div>');
             if (p.skipped.length) parts.push('<b>Dilewati:</b><div class="imp-list">' + p.skipped.slice(0, 50).map(x => `<div>${escapeHtml(x)}</div>`).join('') + '</div>');
             if (!parts.length) parts.push('<p class="sec-hint">Tidak ada perubahan: semua baris sama dengan data yang ada.</p>');
@@ -4060,7 +4131,7 @@
             const p = importPlan; if (!p) return;
             const skipDup = $('impSkipDup').checked;
             const creates = p.creates.filter(c => !(skipDup && c.dup)).map(c => ({ nama_tamu: c.nama_tamu, jenis_tamu: c.jenis_tamu, nomor_hp: c.nomor_hp, status_kirim: c.status_kirim }));
-            const updates = p.updates.map(u => ({ id_tamu: u.id_tamu, fields: u.fields }));
+            const updates = p.updates.map(u => ({ id_tamu: u.id_tamu, row: u.row, match_nama: u.match_nama, fields: u.fields }));
             if (!creates.length && !updates.length) { $('impMsg').textContent = 'Tidak ada yang perlu diterapkan.'; return; }
             const btn = $('impApplyBtn'); btn.disabled = true; $('impMsg').textContent = 'Menerapkan… mohon tunggu, jangan tutup halaman.';
             try {
@@ -4094,6 +4165,112 @@
             if (!html) html = '<p class="sec-hint">Tidak ada data duplikat. 👍</p>';
             $('dupModalBody').innerHTML = html;
             $('dupModalOverlay').classList.add('open');
+        }
+
+
+        // ========================================================================
+        //  PILIH MASSAL (centang 1-1 / pilih semua) — dipakai Daftar Tamu, Kirim WA, Bukti Transfer, Akun
+        // ========================================================================
+        const selState = { guests: new Set(), send: new Set(), bukti: new Set(), akun: new Set() };
+        const selRerender = {};
+        function selCell(name, key) {
+            return `<td class="sel-col"><input type="checkbox" class="sel-one" data-sel="${name}" data-key="${escapeHtml(String(key))}" ${selState[name].has(String(key)) ? 'checked' : ''} aria-label="Pilih baris ini"></td>`;
+        }
+        function bindSel(name, keys, rerender) {
+            selRerender[name] = rerender;
+            const set = selState[name];
+            const ks = new Set(keys.map(String));
+            [...set].forEach(k => { if (!ks.has(k)) set.delete(k); });
+            const all = $('selAll-' + name);
+            const bar = $('bulk-' + name);
+            const sync = () => {
+                const n = ks.size, c = set.size;
+                all.checked = n > 0 && c === n;
+                all.indeterminate = c > 0 && c < n;
+                bar.style.display = c ? 'flex' : 'none';
+                bar.querySelector('.bulk-count').textContent = c + ' dipilih' + (n > 1 && c === n ? ' (semua)' : '');
+            };
+            all.onchange = () => { if (all.checked) ks.forEach(k => set.add(k)); else set.clear(); rerender(); };
+            qsa(`.sel-one[data-sel="${name}"]`).forEach(cb => {
+                cb.onchange = () => { if (cb.checked) set.add(cb.dataset.key); else set.delete(cb.dataset.key); sync(); };
+            });
+            sync();
+        }
+        function rerenderGuestViews() {
+            setupFilters();
+            renderGuestList(getActiveFilter('guest'), $('guestSearch').value);
+            renderSendList(getActiveFilter('send'), $('sendSearch').value);
+            renderStats();
+        }
+        function wireBulkActions() {
+            qsa('.bulk-clear').forEach(b => b.addEventListener('click', () => { selState[b.dataset.sel].clear(); if (selRerender[b.dataset.sel]) selRerender[b.dataset.sel](); }));
+
+            $('bulkDelGuests').addEventListener('click', async () => {
+                const rows = [...selState.guests].map(Number);
+                if (!rows.length) return;
+                if (!await showConfirm(`Hapus ${rows.length} tamu terpilih dari daftar? Tindakan ini tidak bisa dibatalkan.`, { title: 'Hapus tamu terpilih', okLabel: 'Hapus', type: 'confirm' })) return;
+                try {
+                    const res = await apiPost({ action: 'delete_guests', token: getToken(), rows });
+                    if (handleSessionError(res.error)) return;
+                    if (!res.ok) throw new Error(res.error || 'Gagal menghapus.');
+                    allGuests = allGuests.filter(g => !rows.includes(g._row));
+                    // nomor baris di sheet bergeser setelah penghapusan -> muat ulang agar _row akurat
+                    selState.guests.clear(); selState.send.clear();
+                    await fetchGuests();
+                    rerenderGuestViews();
+                    showToast(`${res.result.deleted} tamu dihapus.`, 'success');
+                } catch (err) { showToast('Gagal menghapus: ' + err.message, 'error'); }
+            });
+
+            $('bulkResetSend').addEventListener('click', async () => {
+                const rows = [...selState.send].map(Number);
+                if (!rows.length) return;
+                if (!await showConfirm(`Reset status kirim ${rows.length} tamu terpilih menjadi "Belum"?`, { title: 'Reset status terpilih', okLabel: 'Reset', type: 'confirm' })) return;
+                try {
+                    const res = await apiPost({ action: 'update_status_bulk', token: getToken(), rows, status: false });
+                    if (handleSessionError(res.error)) return;
+                    if (!res.ok) throw new Error(res.error || 'Gagal reset.');
+                    allGuests.forEach(g => { if (rows.includes(g._row)) { g.status_kirim = false; g.tanggal_kirim = ''; } });
+                    selState.send.clear();
+                    rerenderGuestViews();
+                    showToast(`Status ${rows.length} tamu direset ke "Belum".`, 'success');
+                } catch (err) { showToast('Gagal reset status: ' + err.message, 'error'); }
+            });
+
+            $('bulkDelBukti').addEventListener('click', async () => {
+                const ids = [...selState.bukti];
+                if (!ids.length) return;
+                if (!await showConfirm(`Hapus ${ids.length} bukti transfer terpilih? File di Google Drive juga dipindah ke Sampah (masih bisa dipulihkan dari sana).`, { title: 'Hapus bukti terpilih', okLabel: 'Hapus', type: 'confirm' })) return;
+                try {
+                    const res = await apiPost({ action: 'delete_bukti_bulk', token: getToken(), ids });
+                    if (handleSessionError(res.error)) return;
+                    if (!res.ok) throw new Error(res.error || 'Gagal menghapus.');
+                    const gone = new Set(res.result.deleted_ids || ids);
+                    allBukti = allBukti.filter(b => !gone.has(b.bukti_id));
+                    selState.bukti.clear();
+                    renderBuktiList();
+                    showToast(`${gone.size} bukti dihapus.`, 'success');
+                } catch (err) { showToast('Gagal menghapus: ' + err.message, 'error'); }
+            });
+
+            $('bulkDelAkun').addEventListener('click', async () => {
+                let names = [...selState.akun];
+                if (names.includes(myUsername)) { names = names.filter(n => n !== myUsername); showToast('Akun yang sedang Anda pakai tidak ikut dihapus.', 'error'); }
+                if (!names.length) return;
+                if (!await showConfirm(`Hapus ${names.length} akun terpilih? Password dan hak akses akun itu hilang.`, { title: 'Hapus akun terpilih', okLabel: 'Hapus', type: 'confirm' })) return;
+                try {
+                    const res = await apiPost({ action: 'delete_accounts', token: getToken(), usernames: names });
+                    if (handleSessionError(res.error)) return;
+                    if (!res.ok) throw new Error(res.error || 'Gagal menghapus.');
+                    selState.akun.clear();
+                    await fetchAccounts(); renderAccountsList();
+                    const er = res.result.errors || [];
+                    showToast(`${res.result.deleted} akun dihapus.` + (er.length ? ' Sebagian dilewati: ' + er[0] : ''), er.length ? 'error' : 'success');
+                } catch (err) { showToast('Gagal menghapus: ' + err.message, 'error'); }
+            });
+
+            $('akunSearch').addEventListener('input', renderAccountsList);
+            $('akunRoleFilter').addEventListener('change', renderAccountsList);
         }
 
         function setupFilters() {
@@ -4131,6 +4308,7 @@
         }
 
         async function refreshAll() {
+            selState.guests.clear(); selState.send.clear();
             showToast('Memuat ulang data dari sheet...', 'success');
             try {
                 await fetchConfig();
@@ -4386,6 +4564,7 @@
             renderAccountsList();
             wireAkunTab();
             wireSecurityTab();
+            wireBulkActions();
             wireGuestExcel();
             (function () {
                 const seen = {}; let n = 0;
